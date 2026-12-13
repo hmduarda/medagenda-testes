@@ -386,7 +386,7 @@ def build():
 
     # ================= 1. SISTEMA, ARQUITETURA E BASE DE TESTE =================
     h1(doc, "1. O Sistema MedAgenda, Arquitetura e Base de Teste")
-    para(doc, "O MedAgenda organiza a rotina de uma clínica médica com três especialidades (Clínica Geral, Cardiologia e Pediatria). A recepção cadastra pacientes, agenda e confirma consultas; o médico atende, registra o prontuário e emite receita e atestado; o paciente agenda e acompanha consultas pelo portal, baixa PDFs e tira dúvidas com o assistente virtual; o administrador cria contas de acesso e acompanha relatórios de atendimento e faturamento.")
+    para(doc, "O MedAgenda organiza o dia a dia de uma clínica com três especialidades: Clínica Geral, Cardiologia e Pediatria. A recepção faz o cadastro de pacientes e gerencia agendamentos e confirmações, enquanto os médicos conduzem o atendimento e preenchem prontuário, receita e atestado. Os pacientes marcam e acompanham consultas pelo portal, baixam documentos em PDF e tiram dúvidas com o assistente virtual, e o administrador cria contas de acesso e confere os relatórios.")
     add_table(doc, ["Camada", "Tecnologia", "Endereço local"], [
         ["Interface web", "React 18 + Vite, servida por Nginx", "http://localhost:8080"],
         ["API REST", "Node.js 20 + Express + Mongoose, JWT, PDFKit", "http://localhost:3000/api"],
@@ -395,13 +395,13 @@ def build():
     ], widths=[1.3, 3.2, 2.1])
 
     h2(doc, "1.1 Arquitetura, Casos de Uso e Modelo Lógico de Dados")
-    para(doc, "Atendendo ao feedback recebido na Entrega 1, os três diagramas estruturais do sistema foram incorporados diretamente neste documento como figuras numeradas:")
+    para(doc, "Os três diagramas abaixo mostram os contêineres Docker do sistema, os casos de uso por perfil e o modelo lógico das coleções no MongoDB (corrigindo a Entrega 1, em que apareciam apenas como links do Google Drive):")
     add_figure(doc, "diagrama_arquitetura.png", "Figura 1 · Arquitetura de componentes do sistema MedAgenda em contêineres Docker.", 6.4)
     add_figure(doc, "diagrama_casos_uso.png", "Figura 2 · Diagrama de casos de uso e permissões por perfil no MedAgenda.", 6.4)
     add_figure(doc, "diagrama_modelo_dados.png", "Figura 3 · Modelo lógico de dados e entidades no MongoDB 7 / Mongoose.", 6.4)
 
     h2(doc, "1.2 Matriz de Permissões (PM01 a PM16) e Análise Crítica da Especificação")
-    para(doc, "Para garantir rastreabilidade bidirecional completa (Seção 2.4), as 16 ações da matriz de permissões (Seção 1.3.1 do enunciado oficial) recebem identificadores de PM01 a PM16, complementando os sub-itens desdobrados de RF01.1–RF15.3, RN01.1–RN19 e RNF01–RNF07 definidos na análise crítica da Fase 1:")
+    para(doc, "As 16 ações da matriz de permissões (Seção 1.3.1 do enunciado) receberam os códigos PM01 a PM16, complementando os subitens de RF01.1 a RF15.3, RN01.1 a RN19 e RNF01 a RNF07 na matriz de rastreabilidade (Seção 2.4):")
     pm_rows = [
         ["PM01", "Criar contas de acesso (médico, secretária, paciente)", "Sim", "Não", "Não", "Não"],
         ["PM02", "Editar contas, ativar e desativar, redefinir senhas", "Sim", "Não", "Não", "Não"],
@@ -422,18 +422,18 @@ def build():
     ]
     add_table(doc, ["ID", "Ação", "Admin", "Secretária", "Médico", "Paciente"], pm_rows, widths=[0.55, 2.65, 0.85, 0.85, 0.85, 0.85], font_size=8.0)
 
-    para(doc, "A análise crítica completa da Fase 1 (itens divididos em sub-itens RF01.1–RF15.3, RN01.1–RN19 e RNF02.1–RNF02.4; ambiguidades A01–A16; e propostas da seção 3.5.3) permanece válida como base deste ciclo. Os itens propostos em 3.5.3 (CRM único, sobreposição de blocos de agenda, formato de e-mail e proteção contra força bruta) seguem tratados como itens de observação (ver CT-059).")
+    para(doc, "A análise crítica feita na Fase 1 (itens divididos em RF01.1–RF15.3, RN01.1–RN19 e RNF02.1–RNF02.4, ambiguidades A01–A16 e propostas da seção 3.5.3) continua valendo como base desta entrega. Os itens sugeridos em 3.5.3 (CRM único, sobreposição de blocos de agenda, formato de e-mail e proteção contra força bruta) ficaram registrados apenas como observação no CT-059.")
 
     # ================= CAPÍTULO 2 =================
     doc.add_page_break()
     h1(doc, "2. Entregáveis: Plano e Projeto dos Testes Funcionais (Capítulo 2)")
 
     h2(doc, "2.1 Plano de Testes Revisado (da Entrega 1)")
-    add_callout(doc, "Nota de Revisão — O que mudou em relação à Entrega 1 e por quê",
-        "1. Ferramenta de desempenho (R11, Abordagem e Critérios): substituição do k6 pelo Apache JMeter 5.6.3 (planos carga.jmx e stress.jmx, relatórios HTML e monitoramento com docker stats), alinhando o plano às exigências do Capítulo 3 da Entrega Final.\n"
-        "2. Critério de ruptura e capacidade: inclusão explícita na Seção 2.1.5 do critério objetivo de ruptura para o teste de stress (taxa de erros > 5% ou p95 > 5.000 ms / 5 s) e recuperação em 50 usuários.\n"
-        "3. Correções do feedback da Fase 1: incorporação dos três diagramas (Arquitetura, Casos de Uso e Modelo Lógico de Dados) como figuras numeradas no corpo do documento (Seção 1.1) em substituição aos links do Google Drive, e inclusão da Seção 2.5 completa com Referências e URLs.\n"
-        "4. Cronograma, entregáveis e ferramentas executadas: inclusão da tabela de cronograma/entregáveis até 14/12/2026 (atualizando o prazo citado de 15/12 para 14/12) e adequação da suíte automatizada efetivamente executada no ambiente local (Node fetch + pdf-parse + mongosh + Playwright Chromium/Firefox + @axe-core/playwright + Apache JMeter), registrando que todos os scripts, evidências e artefatos JMeter foram versionados no repositório GitHub do grupo e que o GitHub Actions não foi ativado por não fazer parte dos requisitos simplificados da Entrega Final.")
+    add_callout(doc, "Nota de Revisão: O que mudou em relação à Entrega 1 e por quê",
+        "1. Troca do k6 pelo Apache JMeter 5.6.3 (R11, Abordagem e Critérios): na Entrega 1 havíamos planejado usar o k6 para carga e estresse, mas substituímos pelo Apache JMeter 5.6.3 (planos carga.jmx e stress.jmx, relatórios HTML e monitoramento com docker stats) para seguir exatamente o passo a passo do Capítulo 3 da Entrega Final.\n"
+        "2. Critérios de ruptura e capacidade no estresse: acrescentamos na Seção 2.1.5 a regra objetiva para definir a capacidade saudável da API e o ponto de ruptura (taxa de erros acima de 5% ou p95 acima de 5.000 ms), além da checagem de recuperação em 50 usuários.\n"
+        "3. Correções do feedback da Fase 1: inserimos os três diagramas (arquitetura, casos de uso e modelo lógico) diretamente como figuras numeradas na Seção 1.1 no lugar dos links do Drive, e incluímos a Seção 2.5.1 completa com referências e URLs.\n"
+        "4. Cronograma e ferramentas usadas na execução: incluímos a tabela de prazos até 14/12/2026 (atualizando a data citada antes como 15/12) e ajustamos o plano para refletir a suíte que rodamos localmente (fetch nativo do Node, pdf-parse, mongosh, Playwright no Chromium e Firefox, @axe-core/playwright e JMeter). Os scripts, logs, prints e resultados foram publicados no GitHub do grupo, deixando a execução contínua no GitHub Actions fora do escopo desta entrega.")
 
     h3(doc, "2.1.1 Identificação e Contexto")
     add_table(doc, ["Item", "Descrição"], [
@@ -494,7 +494,7 @@ def build():
     ], widths=[1.6, 5.0], font_size=8.4)
 
     h3(doc, "2.1.6 Ambiente e Dados de Teste")
-    para(doc, "Ambiente local em Docker Compose (Windows 11 Home 10.0.26200, Intel Core i5-1135G7, 7,73 GB RAM, Docker 29.0.1), utilizando apenas as contas fictícias da seção 1.2.2 (admin, 3 médicos, 2 secretárias sendo Pedro desativado, 4 pacientes com conta e 6 fichas sem conta). O banco foi restaurado com `docker compose exec api npm run seed` antes de cada bateria, e as datas foram calculadas dinamicamente no fuso America/Sao_Paulo.")
+    para(doc, "Os testes rodaram em ambiente local com Docker Compose (Windows 11 Home 10.0.26200, Intel Core i5-1135G7, 7,73 GB de RAM, Docker 29.0.1), usando só as contas fictícias da seção 1.2.2 (admin, 3 médicos, 2 secretárias com Pedro desativado, 4 pacientes com acesso e 6 fichas sem login). Antes de cada bateria, restauramos o banco com `docker compose exec api npm run seed` e calculamos as datas dinamicamente no fuso America/Sao_Paulo.")
 
     h3(doc, "2.1.7 Papéis, Cronograma e Entregáveis do Grupo")
     add_table(doc, ["Integrante", "Papel e entregas sob responsabilidade"], [
@@ -512,7 +512,7 @@ def build():
     ], widths=[2.5, 1.6, 2.5], font_size=8.3)
 
     h3(doc, "2.1.8 Gestão de Defeitos e Defeitos Encontrados na Execução")
-    para(doc, "Como o código da aplicação permanece congelado, todos os defeitos confirmados permanecem abertos e alimentam o parecer de liberação. Os 38 casos com falha convergiram em 20 defeitos distintos confirmados:")
+    para(doc, "Como não podemos mexer no código do sistema (api/ e web/), todos os problemas confirmados continuam abertos e pesam no parecer de liberação. As 38 falhas observadas nos testes se agrupam em 20 defeitos distintos:")
     defeitos = [
         ["DEF-001", "Conta desativada consegue fazer login e gera JWT válido", "RN04.1", "Crítica / Alta", "CT-003"],
         ["DEF-002", "Vazamento LGPD: paciente lista consultas de outro paciente (?pacienteId=)", "PM05, RNF02.2", "Crítica / Alta", "CT-017, CT-064"],
@@ -540,7 +540,7 @@ def build():
     # ================= 2.2 PARTE A · CASOS DE TESTE =================
     doc.add_page_break()
     h2(doc, "2.2 Parte A · Casos de Teste")
-    para(doc, "A equipe projetou e executou integralmente 70 casos de teste (CT-001 a CT-070, incluindo os 10 casos derivados das sessões exploratórias SE-01 e SE-02), cobrindo 100% das regras de negócio (RN01 a RN19), requisitos funcionais (RF01 a RF15), requisitos não funcionais (RNF01 a RNF07) e matriz de permissões (PM01 a PM16).")
+    para(doc, "Montamos e executamos 70 casos de teste (CT-001 a CT-070), já incluindo os 10 casos novos que surgiram nas sessões exploratórias SE-01 e SE-02. Eles cobrem todas as regras de negócio (RN01 a RN19), requisitos funcionais (RF01 a RF15), não funcionais (RNF01 a RNF07) e a matriz de permissões (PM01 a PM16).")
 
     h3(doc, "2.2.1 Aplicação das Quatro Técnicas Obrigatórias (Exemplos)")
     para(doc, "Técnica 1 · Partição de Equivalência (RN05 — CPF da ficha de paciente, aplicada no CT-014):", bold_prefix="1) ")
@@ -610,7 +610,7 @@ def build():
     # ================= 2.3 PARTE B · SESSÕES EXPLORATÓRIAS =================
     doc.add_page_break()
     h2(doc, "2.3 Parte B · Sessões de Teste Exploratório")
-    para(doc, "Foram executadas duas sessões exploratórias (SE-01 e SE-02) contra o ambiente local em Docker, sem roteiro fixo, guiadas por charter, com anotações cronológicas em BRT, achados reais e 10 novos casos derivados (CT-061 a CT-070) incorporados no Bloco 7 da Parte A.")
+    para(doc, "Realizamos duas sessões exploratórias (SE-01 e SE-02) direto no sistema em Docker, sem roteiro fixo, anotando o horário em BRT, os achados e os 10 casos novos (CT-061 a CT-070) incorporados no Bloco 7 da Parte A.")
 
     for key, s in [("SE01", exp_data["exploratory"]["SE01"]), ("SE02", exp_data["exploratory"]["SE02"])]:
         h3(doc, f"Sessão {s['id']}")
@@ -627,7 +627,7 @@ def build():
     # ================= 2.4 PARTE C · MATRIZ DE RASTREABILIDADE =================
     doc.add_page_break()
     h2(doc, "2.4 Parte C · Matriz de Rastreabilidade")
-    para(doc, "A matriz abaixo mapeia cada requisito funcional (RF01.1 a RF15.3), regra de negócio (RN01.1 a RN19), requisito não funcional (RNF01 a RNF07) e linha da matriz de permissões (PM01 a PM16) aos casos de teste e sessões que os verificam:")
+    para(doc, "A tabela abaixo relaciona cada requisito funcional (RF01.1 a RF15.3), regra de negócio (RN01.1 a RN19), requisito não funcional (RNF01 a RNF07) e permissão (PM01 a PM16) aos casos e sessões que verificam o item:")
 
     matriz = [
         # RFs
@@ -762,11 +762,11 @@ def build():
 
     h3(doc, "2.5.2 Conclusão e Parecer de Liberação")
     add_callout(doc, "Parecer Final: O MedAgenda pode ser liberado para uso com pacientes reais na clínica?",
-        "NÃO. Com base nos critérios objetivos definidos na Seção 2.1.5, o sistema MedAgenda NÃO deve ser liberado em produção nesta versão. Embora tenha alcançado 100% de cobertura de requisitos (87/87 itens) e excelente desempenho com 50 usuários simultâneos no JMeter (p95 <= 13 ms, 0% de erros), a execução dos 70 casos de teste revelou 38 falhas (20 defeitos distintos), incluindo 4 defeitos de severidade Crítica e 11 de severidade Alta que comprometem diretamente a privacidade (LGPD), a segurança de acesso, o faturamento e a integridade clínica do atendimento.", bg="FEE2E2")
+        "NÃO. Pelos critérios que definimos na Seção 2.1.5, o MedAgenda não deve ir para produção com pacientes reais nesta versão. A cobertura alcançou 100% dos requisitos (87 de 87 itens) e a resposta da API com 50 usuários simultâneos no JMeter ficou bem abaixo do teto (p95 de até 13 ms e zero erros). Ainda assim, os 70 casos de teste apontaram 38 falhas ligadas a 20 defeitos em aberto, sendo 4 críticos e 11 altos que afetam diretamente privacidade de prontuários e consultas (LGPD), controle de acesso por perfil, faturamento e regras clínicas.", bg="FEE2E2")
 
-    para(doc, "Controles bem implementados: autenticação com hash bcrypt e JWT de 8 h sem expor senhas no JSON (CT-001, CT-010); emissão e conteúdo estruturado dos PDFs de comprovante, receita e atestado (CT-037 a CT-039); bloqueio de duplo clique contra agendamentos duplicados (CT-019); compatibilidade responsiva em Chromium e Firefox nas larguras de 1280 px e 390 px sem overflow (CT-055, CT-056); e resposta rápida da API sob carga normal de 50 usuários (CT-060).", bold_prefix="O que funcionou bem: ")
-    para(doc, "Principais dificuldades encontradas: (1) necessidade de calcular datas relativas dinamicamente para respeitar os dias específicos de atendimento de cada médico (ex.: Dr. Ricardo apenas ter/qui e testes executados no sábado); (2) conciliar regras com horários limites (2h e 24h) criando consultas controladas no banco para reproduzir as fronteiras; (3) monitorar e correlacionar os picos de CPU/memória no Docker durante o stress de 15 minutos em máquina de 7,73 GB de RAM.", bold_prefix="Dificuldades encontradas: ")
-    para(doc, "Trabalhos futuros recomendados: (1) corrigir com prioridade imediata os bloqueadores Críticos/Alta (DEF-001 a DEF-014, especialmente bloqueio de conta desativada, isolamento de ?pacienteId= e prontuário por perfil, filtro status='REALIZADA' no financeiro, regras de agendamento RN07–RN12 e normalização do assistente RN18); (2) corrigir fuso horário BRT nas listagens/PDFs (RN19) e acessibilidade do botão de sino (RNF04); (3) aplicar as melhorias de escalabilidade apontadas na Seção 3.6 e reexecutar a suíte de regressão completa antes de nova avaliação de liberação.", bold_prefix="Trabalhos futuros: ")
+    para(doc, "Entre o que funcionou bem, a autenticação com hash bcrypt no banco e token JWT de 8 horas passou sem expor senhas no JSON (CT-001 e CT-010). A emissão em PDF de comprovante, receita e atestado trouxe todos os campos exigidos (CT-037 a CT-039), o botão de confirmar agendamento evitou duplicação por clique duplo no navegador (CT-019) e as telas abriram sem overflow horizontal no Chromium e no Firefox em 1280 px e 390 px (CT-055 e CT-056). Na parte de carga, a API segurou 50 usuários durante 5 minutos sem erro (CT-060).")
+    para(doc, "Como principais dificuldades na execução, tivemos que calcular datas relativas de forma dinâmica nos scripts para respeitar os dias exatos de atendimento de cada médico (por exemplo, o Dr. Ricardo só atende às terças e quintas, e os testes rodaram no sábado). Também foi trabalhoso preparar consultas controladas no banco para testar as bordas exatas de 2 horas para agendar e 24 horas para cancelar, além de coletar o consumo de CPU e memória no Docker durante os 15 minutos de estresse na máquina com 7,73 GB de RAM.")
+    para(doc, "Para trabalhos futuros, o prioritário é corrigir os 14 defeitos críticos e altos que travam a liberação (DEF-001 a DEF-014): barrar login de conta desativada, impedir listagem por ?pacienteId= de outro paciente, remover prontuário da resposta da secretária no detalhe da consulta, filtrar apenas consultas REALIZADAS no financeiro, corrigir as validações da RN07 à RN12 e normalizar caixa e acentos no assistente virtual (RN18). Em seguida, vale ajustar os horários que aparecem em UTC nas listagens e PDFs (RN19), incluir aria-label no botão do sino (RNF04), aplicar as otimizações de desempenho descritas na Seção 3.6 e rodar a regressão inteira antes de uma nova avaliação.")
 
     h2(doc, "2.6 Lista de Conferência do Capítulo 2")
     add_table(doc, ["#", "Item obrigatório", "Seção", "Status"], [
@@ -784,7 +784,7 @@ def build():
     h1(doc, "3. Entregáveis: Testes de Carga e Stress com o Apache JMeter (Capítulo 3 · Parte D)")
 
     h2(doc, "3.1 Objetivo e Critérios do RNF03")
-    para(doc, "Os testes de desempenho foram executados contra o backend local do MedAgenda (http://localhost:3000/api) com o Apache JMeter 5.6.3 em modo non-GUI, após restauração do banco via `docker compose exec api npm run seed`. Os critérios adotados seguem o RNF03 (p95 < 800 ms e erros < 1% com 50 usuários simultâneos) e o critério de ruptura da Seção 2.1.5 (erros > 5% ou p95 > 5.000 ms).")
+    para(doc, "Os testes de desempenho rodaram contra o backend local do MedAgenda (http://localhost:3000/api) no Apache JMeter 5.6.3 em modo não gráfico (non-GUI), sempre depois de restaurar o banco com `docker compose exec api npm run seed`. O objetivo foi validar o RNF03 (p95 abaixo de 800 ms e menos de 1% de erro com 50 usuários simultâneos) e descobrir em qual faixa de carga a API satura ou rompe (taxa de erro acima de 5% ou p95 acima de 5.000 ms, conforme a Seção 2.1.5).")
 
     h2(doc, "3.2 Ambiente de Execução")
     add_table(doc, ["Item", "Configuração real utilizada na execução"], [
@@ -815,7 +815,7 @@ def build():
     add_table(doc, ["Requisição", "Usuários", "Amostras", "Média (ms)", "p95 (ms)", "Erros (%)", "Vazão (req/s)", "RNF03"],
               carga_rows, widths=[1.7, 0.65, 0.7, 0.75, 0.7, 0.65, 0.8, 0.65], font_size=8.0, status_col=7)
     add_figure(doc, "jmeter_carga_statistics.png", "Figura 6 · Tabela Statistics do relatório HTML do teste de carga (jmeter/relatorios/carga/index.html).", 6.4)
-    para(doc, "Conclusão sobre o RNF03: O RNF03 foi plenamente ATENDIDO com 50 usuários simultâneos durante os 5 minutos. A rota '05 Horários livres (RNF03)' obteve p95 de 13,0 ms (limite < 800 ms) e 0,00% de erros; a rota '06 Agenda do dia (RNF03)' obteve p95 de 11,0 ms e 0,00% de erros, mantendo vazão total estável de 22,57 req/s em 6.741 amostras.", bold_prefix="Veredito do Teste de Carga: ")
+    para(doc, "O RNF03 passou nos testes com 50 usuários simultâneos durante os 5 minutos. A rota 05 Horários livres (RNF03) terminou com p95 de 13,0 ms e 0,00% de erros, e a rota 06 Agenda do dia (RNF03) teve p95 de 11,0 ms e 0,00% de erros (ambas muito abaixo do limite de 800 ms), mantendo vazão estável de 22,57 req/s em 6.741 amostras.", bold_prefix="Conclusão sobre o RNF03: ")
 
     h2(doc, "3.5 Resultado do Teste de Stress (Degraus e Recuperação)")
     stress_rows = []
@@ -837,17 +837,17 @@ def build():
     add_figure(doc, "docker_stats_pico.png", "Figura 13 · Captura real de docker stats no pico do teste de stress (medagenda-api-1 e medagenda-mongo-1 acima de 100% de CPU).", 6.3)
 
     h2(doc, "3.6 Análise Final de Desempenho e Recomendações à Equipe de Desenvolvimento")
-    para(doc, "1) Capacidade da API: A capacidade saudável do MedAgenda neste ambiente (i5-1135G7, 7,73 GB RAM, Windows 11) foi de 400 usuários simultâneos — último degrau em que ambas as rotas críticas mantiveram p95 abaixo de 800 ms (434,8 ms em Horários Livres e 327,0 ms em Agenda do Dia) com 0,00% de erros e vazão de 176,07 req/s.", bold_prefix="Capacidade: ")
-    para(doc, "2) Ponto de ruptura e saturação: No degrau de 600 usuários, a API já atingiu o critério de ruptura por latência (p95 de Horários Livres saltou para 5.504,2 ms e Agenda do Dia para 5.376,6 ms, ambos > 5.000 ms), com 2,72% de erros e queda da vazão total para 166,79 req/s (sinal claro de saturação). No degrau de 800 usuários, rompeu também o critério de taxa de erros (> 5%), registrando 11,99% de erros (2.671 falhas) e p95 acima de 11,2 s.", bold_prefix="Ponto de ruptura: ")
-    para(doc, "3) Recuperação: Nos 3 minutos finais com retorno a 50 usuários, a API se recuperou sozinha, sem necessidade de reiniciar nenhum contêiner: após drenar as requisições em fila dos primeiros 30 s, o p95 voltou para 14,1 ms (Horários Livres) e 10,0 ms (Agenda do Dia) com 0,00% de erros.", bold_prefix="Recuperação: ")
-    para(doc, "4) Gargalo identificado e erros observados: Das 87.806 requisições totais do stress, ocorreram 3.216 erros: 620 timeouts de 30 s (java.net.SocketTimeoutException: Read timed out), 2.515 respostas HTTP 401 (Unauthorized) e 81 HTTP 404 (Not Found). A rota que piorou primeiro e mais severamente foi '01 Login' (média de 10,5 s, p95 de 30,0 s e 12,5% de erros no relatório geral), porque a verificação de senha com bcrypt (10 rounds) é intensiva em CPU e disputa o único processo Node.js da API. Quando threads falharam no login aos 600–800 usuários, a variável ${token} recebeu TOKEN_NAO_ENCONTRADO e gerou a cascata de erros 401/404 nas rotas 02–06. O monitoramento via docker stats no pico confirmou o gargalo de processamento: medagenda-api-1 atingiu 112,02% a 123,76% de CPU (152,5 MiB RAM) e medagenda-mongo-1 atingiu picos de 103,55% a 137,17% de CPU (271,8 MiB RAM).", bold_prefix="Gargalo e erros: ")
+    para(doc, "Neste ambiente (i5-1135G7, 7,73 GB de RAM, Windows 11), a capacidade saudável do MedAgenda ficou em 400 usuários simultâneos. Esse foi o último degrau em que as duas rotas críticas ficaram com p95 abaixo de 800 ms (434,8 ms em Horários Livres e 327,0 ms em Agenda do Dia), com 0,00% de erro e vazão de 176,07 req/s.")
+    para(doc, "No degrau de 600 usuários a API rompeu o critério de latência: o p95 de Horários Livres saltou para 5.504,2 ms e o de Agenda do Dia foi para 5.376,6 ms (acima de 5.000 ms), já com 2,72% de falhas e queda de vazão para 166,79 req/s. Aos 800 usuários também rompeu o critério de taxa de erro (> 5%), registrando 11,99% de falhas (2.671 erros) e p95 acima de 11,2 s.")
+    para(doc, "Nos 3 minutos finais voltando para 50 usuários, a API voltou ao normal sozinha sem precisar reiniciar contêineres. Depois de esvaziar a fila acumulada nos primeiros 30 s, o p95 retornou para 14,1 ms em Horários Livres e 10,0 ms em Agenda do Dia, novamente sem erros (0,00%).")
+    para(doc, "Entre as 87.806 requisições totais do estresse, ocorreram 3.216 falhas: 620 timeouts de 30 s (java.net.SocketTimeoutException: Read timed out), 2.515 respostas HTTP 401 (Unauthorized) e 81 HTTP 404 (Not Found). A rota que piorou primeiro foi 01 Login (média de 10,5 s, p95 de 30,0 s e 12,5% de erros no relatório geral), porque a checagem de senha com bcrypt (10 rounds) puxa muita CPU e trava o único processo Node.js da API. Quando as threads falharam no login entre 600 e 800 usuários, a variável ${token} recebeu TOKEN_NAO_ENCONTRADO e disparou erros 401 e 404 em cascata nas rotas seguintes. O monitoramento com docker stats confirmou o gargalo no pico: medagenda-api-1 passou de 100% de CPU (pico de 123,76% aos 580 s, com 152,5 MiB de RAM) e medagenda-mongo-1 chegou a 137,17% de CPU (aos 540 s, com 271,8 MiB de RAM).")
 
     h3(doc, "Recomendações Técnicas à Equipe de Desenvolvimento")
-    para(doc, "Sim, apesar de atender com folga ao requisito atual de 50 usuários simultâneos, a arquitetura apresenta gargalos claros acima de 400 usuários que devem ser endereçados caso a clínica escale o uso ou enfrente picos concentrados de login:")
-    bullet(doc, "Escalonamento horizontal / Cluster Node.js: ", "Executar a API com múltiplos workers (ex.: módulo cluster, PM2 ou múltiplas réplicas atrás do Nginx) para aproveitar todos os núcleos de CPU disponíveis e eliminar o gargalo de processo único.")
-    bullet(doc, "Otimização do fluxo de login e bcrypt: ", "Como o bcrypt é o maior consumidor de CPU no pico, ajustar o worker pool (UV_THREADPOOL_SIZE) e considerar cache temporário de sessão/refresh token para evitar relogins massivos simultâneos.")
-    bullet(doc, "Índices compostos no MongoDB: ", "Criar índices explícitos em consultas ({ medico: 1, status: 1, inicio: 1 } e { paciente: 1, inicio: 1 }) e notificacoes ({ usuario: 1, lida: 1, createdAt: -1 }) para reduzir o pico de CPU (> 100%) observado no contêiner mongo.")
-    bullet(doc, "Paginação e projeção leve: ", "Limitar campos retornados e paginar listagens de /api/consultas (hoje com .limit(500)) e /api/medicos, além de implementar cache curto em memória para a lista de médicos ativos.")
+    para(doc, "Embora atenda com folga aos 50 usuários do RNF03, o projeto mostra gargalos claros acima de 400 usuários se a clínica crescer ou receber muitos logins simultâneos. Para evitar saturação ao escalar, recomendamos quatro ajustes à equipe de desenvolvimento:")
+    bullet(doc, "", "Executar a API com mais workers (usando módulo cluster, PM2 ou réplicas atrás do Nginx) para aproveitar todos os núcleos da CPU e sair do gargalo de processo único.")
+    bullet(doc, "", "Reduzir a pressão do bcrypt no login ajustando UV_THREADPOOL_SIZE ou usando cache temporário de sessão e refresh token para evitar muitos relogins seguidos.")
+    bullet(doc, "", "Criar índices compostos explícitos no MongoDB em consultas ({ medico: 1, status: 1, inicio: 1 } e { paciente: 1, inicio: 1 }) e notificacoes ({ usuario: 1, lida: 1, createdAt: -1 }), diminuindo o pico de CPU (> 100%) visto no banco.")
+    bullet(doc, "", "Paginar e projetar apenas os campos necessários nas rotas /api/consultas (hoje limitada a 500 itens por consulta) e /api/medicos, usando um cache curto em memória para a lista de médicos ativos.")
 
     h2(doc, "3.7 Lista de Conferência do Capítulo 3")
     add_table(doc, ["#", "Item obrigatório", "Seção", "Status"], [
