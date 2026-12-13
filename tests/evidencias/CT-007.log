@@ -1,0 +1,9 @@
+=== CT-007 (Falhou) ===
+Timestamp: 12/12/2026 19:46:45 BRT
+r7=400
+rNoUpper=400
+r8=201
+rAdmResetWeak=400
+rWrongCur=400
+rWeakProfile=204
+Resultado obtido: [12/12/2026 19:46:45 BRT] Criação 7 chars=400, sem maiúsc=400, 8 chars=201; reset admin fraca=400; senha atual errada=400; PORÉM troca no Meu Perfil aceitou senha fraca "123" com HTTP 204 (violando RN03).

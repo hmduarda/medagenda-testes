@@ -1,0 +1,6 @@
+=== CT-048 (Falhou) ===
+Timestamp: 12/12/2026 19:47:02 BRT
+finAtend=146
+realizadas=118
+receita=36000
+Resultado obtido: [12/12/2026 19:47:02 BRT] Secretária=403, Médico=403; PORÉM relatório financeiro contabilizou atendimentos=146 e receita=R$ 36000.00 enquanto consultas REALIZADAS no período foram 118 (relatorios.js usa status != FALTOU, somando agendadas/confirmadas/canceladas na receita, viola RN17).

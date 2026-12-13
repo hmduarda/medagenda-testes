@@ -1,0 +1,9 @@
+=== CT-066 (Falhou) ===
+Timestamp: 12/12/2026 19:56:08 BRT
+row=13/10/2026 12:20	José Antônio Pereira	Dr. Ricardo Alves
+Cardiologia
+	Primeira	Bem Estar Saúde	R$ 350,00	Faltou	
+Abrir
+br=09:20
+utc=12:20
+Resultado obtido: [12/12/2026 19:56:08 BRT] Listagem /consultas exibe horário em UTC ("12:20") em vez de Horário de Brasília ("09:20") devido a dataHoraCurta() usar .toISOString() em formato.js (viola RN19).

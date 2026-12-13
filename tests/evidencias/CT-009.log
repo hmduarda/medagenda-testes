@@ -1,0 +1,6 @@
+=== CT-009 (Falhou) ===
+Timestamp: 12/12/2026 19:46:45 BRT
+rMedSelfVal=200 val=999
+rMedPutUser=403
+rSecPutUser=403
+Resultado obtido: [12/12/2026 19:46:45 BRT] PUT /usuarios/:id: Médico=403, Secretária=403; PUT /perfil Paciente=200; PORÉM PUT /perfil pelo próprio médico alterou valorConsulta para 999 (HTTP 200), violando Matriz 1.3.1.

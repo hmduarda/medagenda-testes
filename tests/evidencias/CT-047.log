@@ -1,0 +1,9 @@
+=== CT-047 (Falhou) ===
+Timestamp: 12/12/2026 19:47:02 BRT
+total=171
+realizadas=118
+faltas=25
+taxaRet=0.14619883040935672
+taxaExp=0.17482517482517482
+sameDayTotal=0
+Resultado obtido: [12/12/2026 19:47:02 BRT] Paciente=403, Médica=200; PORÉM taxaFaltas retornada=14.62% (divide por total=171) vs esperado RN16=17.48% (divide por realizadas+faltas=143); além disso inicio=fim=2026-12-12 retornou total=0 (dia final excluído por $lt f, viola RN16).

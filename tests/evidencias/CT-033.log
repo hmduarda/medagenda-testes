@@ -1,0 +1,6 @@
+=== CT-033 (Falhou) ===
+Timestamp: 12/12/2026 19:46:54 BRT
+rStartAgendada=422
+rFinNoDiag=422
+rStartOtherDay=200
+Resultado obtido: [12/12/2026 19:46:54 BRT] Iniciar AGENDADA=422; finalizar sem diagnóstico=422; PORÉM iniciar consulta de OUTRO DIA (2026-12-21) retornou HTTP 200 (permitiu iniciar antes do dia da consulta, viola RN11).

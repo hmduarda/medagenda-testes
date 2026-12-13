@@ -1,0 +1,4 @@
+=== CT-026 (Passou) ===
+Timestamp: 12/12/2026 19:46:50 BRT
+rR2=422 {"erro":"Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias"}
+Resultado obtido: [12/12/2026 19:46:50 BRT] Retorno com consulta realizada há 35 dias (> 30 dias) recusado com HTTP 422 (Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias).

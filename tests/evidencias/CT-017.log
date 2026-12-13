@@ -1,0 +1,7 @@
+=== CT-017 (Falhou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+rPacEu=200
+rPacListAll=403
+rPacOtherConsults=200 len=25
+onlyRicardo=true
+Resultado obtido: [12/12/2026 19:46:46 BRT] /pacientes/eu=200; /pacientes para paciente=403; consultas do médico filtradas=true; PORÉM GET /consultas?pacienteId=<Carlos> autenticado como Ana retornou HTTP 200 com 25 consultas de outro paciente (falha grave de isolamento/LGPD).

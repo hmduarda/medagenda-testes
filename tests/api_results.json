@@ -1,0 +1,302 @@
+[
+  {
+    "id": "CT-001",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:44 BRT] Login HTTP 200; JWT exp-iat=8h (8h); perfil=ADMIN. (Nota A13: JWT stateless não possui blacklist de logout no backend).",
+    "log": "tests/evidencias/CT-001.log"
+  },
+  {
+    "id": "CT-002",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:44 BRT] E-mail maiúsculo HTTP 200; senha errada HTTP 401 (E-mail ou senha inválidos).",
+    "log": "tests/evidencias/CT-002.log"
+  },
+  {
+    "id": "CT-003",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:44 BRT] Login de pedro.santos@medagenda.dev (ativo=false) retornou HTTP 200 e emitiu token JWT válido, violando RN04.",
+    "log": "tests/evidencias/CT-003.log"
+  },
+  {
+    "id": "CT-004",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:44 BRT] Auto-desativação HTTP 422 (O administrador não pode desativar a própria conta); ativar Pedro HTTP 200 (ativo=true); desativar HTTP 200 (ativo=false).",
+    "log": "tests/evidencias/CT-004.log"
+  },
+  {
+    "id": "CT-005",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:44 BRT] Criar 2º ADMIN=400; Médico=403; Paciente=403; PORÉM Secretária criando conta PACIENTE retornou HTTP 201 (permitido indevidamente em usuarios.js, violando RN01 e Matriz 1.3.1).",
+    "log": "tests/evidencias/CT-005.log"
+  },
+  {
+    "id": "CT-006",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:44 BRT] E-mail repetido em caixa alta HTTP 409 (E-mail já cadastrado); 2ª conta na ficha de Ana HTTP 409 (Esta ficha já tem uma conta de acesso).",
+    "log": "tests/evidencias/CT-006.log"
+  },
+  {
+    "id": "CT-007",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:45 BRT] Criação 7 chars=400, sem maiúsc=400, 8 chars=201; reset admin fraca=400; senha atual errada=400; PORÉM troca no Meu Perfil aceitou senha fraca \"123\" com HTTP 204 (violando RN03).",
+    "log": "tests/evidencias/CT-007.log"
+  },
+  {
+    "id": "CT-008",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:45 BRT] Dados inválidos de médico recusados com HTTP 400 (crm: formato CRM/UF 12345; valorConsulta: maior que zero; duracaoConsulta: 15, 20, 30, 40 ou 60 minutos; agenda[0]: horário inválido); médico válido criado com HTTP 201.",
+    "log": "tests/evidencias/CT-008.log"
+  },
+  {
+    "id": "CT-009",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:45 BRT] PUT /usuarios/:id: Médico=403, Secretária=403; PUT /perfil Paciente=200; PORÉM PUT /perfil pelo próprio médico alterou valorConsulta para 999 (HTTP 200), violando Matriz 1.3.1.",
+    "log": "tests/evidencias/CT-009.log"
+  },
+  {
+    "id": "CT-010",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] MongoDB {\"hasHash\":true,\"isBcrypt\":true,\"len\":60}; senhaHash ausente na API (true); JSON malformado retornou HTTP 400 ({\"erro\":\"JSON inválido\"}) sem expor stack trace.",
+    "log": "tests/evidencias/CT-010.log"
+  },
+  {
+    "id": "CT-011",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Sem token=401, token inválido=401, sem permissão=403, ID malformado=404, ID inexistente=404.",
+    "log": "tests/evidencias/CT-011.log"
+  },
+  {
+    "id": "CT-012",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Dashboard Admin (pacientes=10, receitaMes=5650), Secretária (aConfirmar=1), Médica (agendaHoje=0), Paciente (proximas=3).",
+    "log": "tests/evidencias/CT-012.log"
+  },
+  {
+    "id": "CT-013",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Nome 2 chars=400, 3 chars=201, 120 chars=201, 121 chars=400.",
+    "log": "tests/evidencias/CT-013.log"
+  },
+  {
+    "id": "CT-014",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] CPF válido=201, formato errado=400, vazio=400; PORÉM DV inválido (\"123.456.789-00\") foi aceito com HTTP 201 e CPF duplicado foi aceito com HTTP 201 (viola RN05).",
+    "log": "tests/evidencias/CT-014.log"
+  },
+  {
+    "id": "CT-015",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Tel inválido=400; convênio padrão=Particular (201); PORÉM dataNascimento futura (2035-01-01) foi aceita com HTTP 201 (viola RN05).",
+    "log": "tests/evidencias/CT-015.log"
+  },
+  {
+    "id": "CT-016",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Busca por nome (\"Ana\": 2) e prefixo 3 dígitos (\"123\": 12) funcionam; edição HTTP 200; Médico/Paciente recusados (403); PORÉM busca por CPF completo formatado (0) e por 6 dígitos \"123456\" (0) retornou 0 resultados (pacientes.js remove pontuação antes do $regex enquanto o banco armazena com pontos/traço, violando RF03).",
+    "log": "tests/evidencias/CT-016.log"
+  },
+  {
+    "id": "CT-017",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] /pacientes/eu=200; /pacientes para paciente=403; consultas do médico filtradas=true; PORÉM GET /consultas?pacienteId=<Carlos> autenticado como Ana retornou HTTP 200 com 25 consultas de outro paciente (falha grave de isolamento/LGPD).",
+    "log": "tests/evidencias/CT-017.log"
+  },
+  {
+    "id": "CT-018",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Dia útil 2026-12-14: 16 horários livres; Sábado 2026-12-19: 0 horários (HTTP 200).",
+    "log": "tests/evidencias/CT-018.log"
+  },
+  {
+    "id": "CT-020",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Horário livre HTTP 201; encaixe HTTP 201; dia fora da agenda (segunda para Dr. Ricardo) recusado com HTTP 422 (Horário fora da agenda do médico).",
+    "log": "tests/evidencias/CT-020.log"
+  },
+  {
+    "id": "CT-021",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Agendamento no passado (2026-10-01T09:00:00-03:00) retornou HTTP 201 (esperado 422); início às 11:45 (30 min -> 12:15 > fim do bloco 12:00) retornou HTTP 201 (ambos aceitos indevidamente, violam RN07).",
+    "log": "tests/evidencias/CT-021.log"
+  },
+  {
+    "id": "CT-022",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Conflito exato HTTP 409; liberação pós-cancelamento HTTP 201; PORÉM sobreposição parcial (10:20 sobre consulta 10:00–10:40) foi ACEITA com HTTP 201 (viola RN07).",
+    "log": "tests/evidencias/CT-022.log"
+  },
+  {
+    "id": "CT-023",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Paciente 2h10=201, Secretária 30min=201, Médico=403; PORÉM paciente agendando com 1h30 (< 2h) foi ACEITO com HTTP 201 (agenda.js define ANTECEDENCIA_MINIMA_PACIENTE = 2*MINUTO em vez de 2 horas, violando RN08).",
+    "log": "tests/evidencias/CT-023.log"
+  },
+  {
+    "id": "CT-024",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:46 BRT] Com 1 consulta CONFIRMADA + 2 AGENDADAS (total 3 futuras ativas), a 4ª consulta futura de Luíza foi ACEITA com HTTP 201 (e a de Ana também com HTTP 201), pois consultas.js conta apenas status='AGENDADA' e ignora 'CONFIRMADA' (viola RN09).",
+    "log": "tests/evidencias/CT-024.log"
+  },
+  {
+    "id": "CT-025",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:50 BRT] Retorno válido (consulta REALIZADA há 15 dias com Dra. Helena) aceito com HTTP 201, valor=R$ 0.00.",
+    "log": "tests/evidencias/CT-025.log"
+  },
+  {
+    "id": "CT-026",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:50 BRT] Retorno com consulta realizada há 35 dias (> 30 dias) recusado com HTTP 422 (Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias).",
+    "log": "tests/evidencias/CT-026.log"
+  },
+  {
+    "id": "CT-027",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:50 BRT] Retorno com outro médico recusado (422); PORÉM retorno para Thiago cuja única consulta com Dra. Helena teve status FALTOU foi ACEITO gratuitamente com HTTP 201 (consultas.js não exige status='REALIZADA', viola RN10).",
+    "log": "tests/evidencias/CT-027.log"
+  },
+  {
+    "id": "CT-028",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:50 BRT] Primeira consulta Dr. Ricardo HTTP 201 com valor=R$ 350.00; retorno sem histórico prévio recusado com HTTP 422 (Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias).",
+    "log": "tests/evidencias/CT-028.log"
+  },
+  {
+    "id": "CT-029",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:50 BRT] Cancelamento pelo paciente a 24h05 HTTP 200; recepção a <24h HTTP 200; PORÉM cancelamento pelo paciente a 23h55 (< 24h) foi ACEITO com HTTP 200 (agenda.js usa LIMITE_CANCELAMENTO_PACIENTE = 12*HORA em vez de 24h, viola RN12).",
+    "log": "tests/evidencias/CT-029.log"
+  },
+  {
+    "id": "CT-030",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:52 BRT] Confirmar Médico=403, Secretária=200; Falta futura recusada (422); Falta após horário aceita (200, status=FALTOU).",
+    "log": "tests/evidencias/CT-030.log"
+  },
+  {
+    "id": "CT-037",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:54 BRT] Comprovante Secretária=403; Paciente=200 (2207 bytes); contém cabeçalho (true) e valor R$ 200,00 (true).",
+    "log": "tests/evidencias/CT-037.log"
+  },
+  {
+    "id": "CT-035",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:54 BRT] PUT /prontuario por OUTRO médico (Dr. Ricardo na consulta da Dra. Helena) retornou HTTP 200 (sobrescreveu o prontuário sem checar ehMedicoDa! Viola Matriz 1.3.1 e RN13).",
+    "log": "tests/evidencias/CT-035.log"
+  },
+  {
+    "id": "CT-036",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:54 BRT] 16 dias=400, 2.5=400, 0=200, 15=200; PORÉM -1 dia foi ACEITO com HTTP 200 (consultas.js valida > 15 mas esquece < 0, viola RN13).",
+    "log": "tests/evidencias/CT-036.log"
+  },
+  {
+    "id": "CT-032",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:54 BRT] Iniciar Secretária=403, Médica=200 (EM_ATENDIMENTO); Finalizar=200 (REALIZADA).",
+    "log": "tests/evidencias/CT-032.log"
+  },
+  {
+    "id": "CT-033",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:54 BRT] Iniciar AGENDADA=422; finalizar sem diagnóstico=422; PORÉM iniciar consulta de OUTRO DIA (2026-12-21) retornou HTTP 200 (permitiu iniciar antes do dia da consulta, viola RN11).",
+    "log": "tests/evidencias/CT-033.log"
+  },
+  {
+    "id": "CT-034",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:54 BRT] Confirmar REALIZADA=422, Falta REALIZADA=422; PORÉM cancelar consulta já REALIZADA retornou HTTP 200 e mudou o status para CANCELADA (viola RN11)!",
+    "log": "tests/evidencias/CT-034.log"
+  },
+  {
+    "id": "CT-038",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:55 BRT] Receita antes de finalizar=422; após finalizar=200; PDF contém cabeçalho, Carlos, Dipirona 500mg e CRM/PB 10234.",
+    "log": "tests/evidencias/CT-038.log"
+  },
+  {
+    "id": "CT-039",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:55 BRT] Atestado HTTP 200 (2274 bytes); PDF contém \"15 dia(s)\", Carlos e CRM/PB 10234.",
+    "log": "tests/evidencias/CT-039.log"
+  },
+  {
+    "id": "CT-041",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:46:57 BRT] Carlos não lidas: 0 -> 3 (+3 eventos: agendada, confirmada, cancelada); Dra. Helena: 1 -> 3 (+2 eventos: agendada, cancelada).",
+    "log": "tests/evidencias/CT-041.log"
+  },
+  {
+    "id": "CT-042",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:46:57 BRT] Com 18 notificações não lidas, \"Marcar todas como lidas\" marcou apenas 10 (restaram 8 não lidas devido a .limit(10) em notificacoes.js, violando RN15).",
+    "log": "tests/evidencias/CT-042.log"
+  },
+  {
+    "id": "CT-043",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:47:00 BRT] enviarLembretes() (ENVIADOS=1) marcou lembreteEnviado=true na consulta CANCELADA para daqui a 10h e enviou notificação de lembrete para consulta cancelada (viola RN15).",
+    "log": "tests/evidencias/CT-043.log"
+  },
+  {
+    "id": "CT-044",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:47:00 BRT] Pergunta de remédio recusada sem diagnóstico (\"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, age...\"); horário informado corretamente.",
+    "log": "tests/evidencias/CT-044.log"
+  },
+  {
+    "id": "CT-045",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:47:00 BRT] Consulta mais próxima era 15/12/2026, 10:00, porém assistente retornou \"Sua próxima consulta é em 24/12/2026, 14:30, com Dra. Helena Costa (Clínica Geral). Status: agendada.\" (que corresponde à última consulta futura 24/12/2026, 14:30, devido a .sort({ inicio: -1 }) em assistente.js, violando RN18).",
+    "log": "tests/evidencias/CT-045.log"
+  },
+  {
+    "id": "CT-046",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:47:00 BRT] \"dor no peito\"=SAMU(true), \"falta de ar\"=SAMU(true), \"desmaio\"=SAMU(true), PORÉM \"DOR NO PEITO\"=SAMU(false) e \"Convulsao\"=SAMU(false) falharam porque assistente.js busca na mensagem bruta sem normalizar maiúsculas/acentos (viola RN18).",
+    "log": "tests/evidencias/CT-046.log"
+  },
+  {
+    "id": "CT-047",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:47:02 BRT] Paciente=403, Médica=200; PORÉM taxaFaltas retornada=14.62% (divide por total=171) vs esperado RN16=17.48% (divide por realizadas+faltas=143); além disso inicio=fim=2026-12-12 retornou total=0 (dia final excluído por $lt f, viola RN16).",
+    "log": "tests/evidencias/CT-047.log"
+  },
+  {
+    "id": "CT-048",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:47:02 BRT] Secretária=403, Médico=403; PORÉM relatório financeiro contabilizou atendimentos=146 e receita=R$ 36000.00 enquanto consultas REALIZADAS no período foram 118 (relatorios.js usa status != FALTOU, somando agendadas/confirmadas/canceladas na receita, viola RN17).",
+    "log": "tests/evidencias/CT-048.log"
+  },
+  {
+    "id": "CT-049",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:47:02 BRT] PDF Financeiro bate com a tela (true); PORÉM PDF de Consultas exibe data/hora em UTC (\"19/10 14:00\") em vez do Horário de Brasília (\"19/10 11:00\") devido a horaUTC() em relatorios.js (viola RN19).",
+    "log": "tests/evidencias/CT-049.log"
+  },
+  {
+    "id": "CT-050",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:47:02 BRT] Período vazio sem NaN (taxaFaltas=0, ticket=0); 365 dias=200; 367 dias=400; datas invertidas=400.",
+    "log": "tests/evidencias/CT-050.log"
+  },
+  {
+    "id": "CT-051",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:47:02 BRT] Notificação gerada ao agendar exibiu \"Sua consulta com Dra. Helena Costa foi agendada para 15/12/2026, 16:00.\" (com vírgula/formato dateStyle:'short' em vez de \"dd/mm/aaaa hh:mm\" sem vírgula da RN19; além disso listagem web e PDF de consultas exibem UTC).",
+    "log": "tests/evidencias/CT-051.log"
+  },
+  {
+    "id": "CT-058",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:47:02 BRT] Listagem /consultas omite prontuário (true); PORÉM detalhe GET /consultas/6b1dcee611b30965438feaa3 autenticado como Secretária retornou o campo prontuario completo (diagnóstico: \"Faringite viral\"), violando Matriz 1.3.1 e RNF02.2 (LGPD).",
+    "log": "tests/evidencias/CT-058.log"
+  },
+  {
+    "id": "CT-059",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:47:02 BRT] [Item observado 3.5.3] Sistema retornou HTTP 201 permitindo CRM duplicado (\"CRM/PB 10234\") e blocos de agenda sobrepostos no mesmo dia (08:00-12:00 e 10:00-14:00) — confirmado e registrado como observação para o P.O.",
+    "log": "tests/evidencias/CT-059.log"
+  }
+]

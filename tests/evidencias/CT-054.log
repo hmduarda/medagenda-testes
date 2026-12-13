@@ -1,0 +1,4 @@
+=== CT-054 (Falhou) ===
+Timestamp: 12/12/2026 19:50:51 BRT
+{"f1":"email","f2":"senha","bellInfo":{"exists":true,"ariaLabel":null,"text":""}}
+Resultado obtido: [12/12/2026 19:50:51 BRT] Login completo por Tab/Enter funcionou (campos #email -> #senha); PORÉM o botão do sino no cabeçalho (button.sino) possui apenas SVG sem aria-label nem texto descritivo (ariaLabel=null, text=""), prejudicando leitores de tela (viola RNF04).

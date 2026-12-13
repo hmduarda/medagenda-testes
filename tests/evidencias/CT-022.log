@@ -1,0 +1,7 @@
+=== CT-022 (Falhou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+rBase=201
+rExact=409
+rPartial=201
+rFreed=201
+Resultado obtido: [12/12/2026 19:46:46 BRT] Conflito exato HTTP 409; liberação pós-cancelamento HTTP 201; PORÉM sobreposição parcial (10:20 sobre consulta 10:00–10:40) foi ACEITA com HTTP 201 (viola RN07).

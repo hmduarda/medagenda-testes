@@ -1,0 +1,5 @@
+=== CT-008 (Passou) ===
+Timestamp: 12/12/2026 19:46:45 BRT
+rBadCrm={"erro":"Dados inválidos","detalhes":["crm: formato CRM/UF 12345","valorConsulta: maior que zero","duracaoConsulta: 15, 20, 30, 40 ou 60 minutos","agenda[0]: horário inválido"]}
+rOkMed=201
+Resultado obtido: [12/12/2026 19:46:45 BRT] Dados inválidos de médico recusados com HTTP 400 (crm: formato CRM/UF 12345; valorConsulta: maior que zero; duracaoConsulta: 15, 20, 30, 40 ou 60 minutos; agenda[0]: horário inválido); médico válido criado com HTTP 201.

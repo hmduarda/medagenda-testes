@@ -1,0 +1,8 @@
+=== CT-016 (Falhou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+rName=2
+rCpf3=12
+rCpf6=0
+rCpfFmt=0
+rEdit=200
+Resultado obtido: [12/12/2026 19:46:46 BRT] Busca por nome ("Ana": 2) e prefixo 3 dígitos ("123": 12) funcionam; edição HTTP 200; Médico/Paciente recusados (403); PORÉM busca por CPF completo formatado (0) e por 6 dígitos "123456" (0) retornou 0 resultados (pacientes.js remove pontuação antes do $regex enquanto o banco armazena com pontos/traço, violando RF03).

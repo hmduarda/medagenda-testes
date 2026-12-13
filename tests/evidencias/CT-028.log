@@ -1,0 +1,5 @@
+=== CT-028 (Passou) ===
+Timestamp: 12/12/2026 19:46:50 BRT
+rPrim=201 valor=350
+rNoHist=422
+Resultado obtido: [12/12/2026 19:46:50 BRT] Primeira consulta Dr. Ricardo HTTP 201 com valor=R$ 350.00; retorno sem histórico prévio recusado com HTTP 422 (Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias).

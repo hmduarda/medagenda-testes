@@ -1,0 +1,5 @@
+=== CT-002 (Passou) ===
+Timestamp: 12/12/2026 19:46:44 BRT
+r1=200
+r2=401 {"erro":"E-mail ou senha inválidos"}
+Resultado obtido: [12/12/2026 19:46:44 BRT] E-mail maiúsculo HTTP 200; senha errada HTTP 401 (E-mail ou senha inválidos).

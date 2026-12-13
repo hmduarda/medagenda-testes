@@ -1,0 +1,13 @@
+# Dependências Node
+node_modules/
+**/node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporários Word / SO / Ambiente
+~$*.docx
+.DS_Store
+Thumbs.db
+.env

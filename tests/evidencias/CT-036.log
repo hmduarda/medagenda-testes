@@ -1,0 +1,8 @@
+=== CT-036 (Falhou) ===
+Timestamp: 12/12/2026 19:46:54 BRT
+neg=200
+16=400
+dec=400
+0=200
+15=200
+Resultado obtido: [12/12/2026 19:46:54 BRT] 16 dias=400, 2.5=400, 0=200, 15=200; PORÉM -1 dia foi ACEITO com HTTP 200 (consultas.js valida > 15 mas esquece < 0, viola RN13).

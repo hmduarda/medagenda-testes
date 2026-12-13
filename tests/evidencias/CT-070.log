@@ -1,0 +1,5 @@
+=== CT-070 (Falhou) ===
+Timestamp: 12/12/2026 19:56:12 BRT
+cancelFaltou=200
+cancelCanc=200
+Resultado obtido: [12/12/2026 19:56:12 BRT] Cancelar consulta em estado final FALTOU retornou HTTP 200 (alterou para CANCELADA); re-cancelar CANCELADA retornou HTTP 200 (violam RN11).

@@ -1,0 +1,6 @@
+=== CT-045 (Falhou) ===
+Timestamp: 12/12/2026 19:47:00 BRT
+nearest=15/12/2026, 10:00
+farthest=24/12/2026, 14:30
+resp=Sua próxima consulta é em 24/12/2026, 14:30, com Dra. Helena Costa (Clínica Geral). Status: agendada.
+Resultado obtido: [12/12/2026 19:47:00 BRT] Consulta mais próxima era 15/12/2026, 10:00, porém assistente retornou "Sua próxima consulta é em 24/12/2026, 14:30, com Dra. Helena Costa (Clínica Geral). Status: agendada." (que corresponde à última consulta futura 24/12/2026, 14:30, devido a .sort({ inicio: -1 }) em assistente.js, violando RN18).

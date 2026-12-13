@@ -1,0 +1,4 @@
+=== CT-012 (Passou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+adm={"perfil":"ADMIN","naoLidas":0,"usuarios":{"ADMIN":1,"MEDICO":4,"PACIENTE":5,"SECRETARIA":3},"pacientes":10,"consultasHoje":0,"receitaMes":5650,"agendaHoje":[],"aConfirmar":[{"_id":"6b1dced3718e9a7c56
+Resultado obtido: [12/12/2026 19:46:46 BRT] Dashboard Admin (pacientes=10, receitaMes=5650), Secretária (aConfirmar=1), Médica (agendaHoje=0), Paciente (proximas=3).

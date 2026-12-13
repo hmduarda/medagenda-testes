@@ -1,0 +1,4 @@
+=== CT-001 (Passou) ===
+Timestamp: 12/12/2026 19:46:44 BRT
+{"status":200,"expHours":8,"sub":"6b1dced3718e9a7c566fedb2"}
+Resultado obtido: [12/12/2026 19:46:44 BRT] Login HTTP 200; JWT exp-iat=8h (8h); perfil=ADMIN. (Nota A13: JWT stateless não possui blacklist de logout no backend).

@@ -1,0 +1,7 @@
+=== CT-005 (Falhou) ===
+Timestamp: 12/12/2026 19:46:44 BRT
+rAdminAdm=400 {"erro":"Dados inválidos","detalhes":["perfil: MEDICO, SECRETARIA ou PACIENTE"]}
+rSecPac=201 {"nome":"Miguel Conta","email":"miguel.sec@email.dev","perfil":"PACIENTE","telefone":"","ativo":true,"crm":"","especialidade":"","valorConsulta":0,"duracaoConsulta":30,"paciente":"6b1dced3718e9a7c566fedce","_id":"6b1dced4794acccc4edea4f3","agenda":[],"createdAt":"2026-12-12T22:46:44.876Z","updatedAt":"2026-12-12T22:46:44.876Z"}
+rMed=403
+rPac=403
+Resultado obtido: [12/12/2026 19:46:44 BRT] Criar 2º ADMIN=400; Médico=403; Paciente=403; PORÉM Secretária criando conta PACIENTE retornou HTTP 201 (permitido indevidamente em usuarios.js, violando RN01 e Matriz 1.3.1).

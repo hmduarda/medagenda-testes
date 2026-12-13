@@ -1,0 +1,6 @@
+=== CT-020 (Passou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+rLivre=201
+rEnc=201
+rFora=422 {"erro":"Horário fora da agenda do médico"}
+Resultado obtido: [12/12/2026 19:46:46 BRT] Horário livre HTTP 201; encaixe HTTP 201; dia fora da agenda (segunda para Dr. Ricardo) recusado com HTTP 422 (Horário fora da agenda do médico).

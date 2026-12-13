@@ -1,0 +1,8 @@
+=== CT-011 (Passou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+401=401
+401Exp=401
+403=403
+404Bad=404
+404NF=404
+Resultado obtido: [12/12/2026 19:46:46 BRT] Sem token=401, token inválido=401, sem permissão=403, ID malformado=404, ID inexistente=404.

@@ -1,0 +1,5 @@
+=== CT-065 (Falhou) ===
+Timestamp: 12/12/2026 19:56:06 BRT
+medVal=500
+secUser=201
+Resultado obtido: [12/12/2026 19:56:06 BRT] Dr. Ricardo alterou próprio valorConsulta para R$ 500 via PUT /perfil (HTTP 200); Secretária criou conta de paciente com HTTP 201.

@@ -1,0 +1,5 @@
+=== CT-041 (Passou) ===
+Timestamp: 12/12/2026 19:46:57 BRT
+car=0->3
+hel=1->3
+Resultado obtido: [12/12/2026 19:46:57 BRT] Carlos não lidas: 0 -> 3 (+3 eventos: agendada, confirmada, cancelada); Dra. Helena: 1 -> 3 (+2 eventos: agendada, cancelada).

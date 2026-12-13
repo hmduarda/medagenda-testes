@@ -1,0 +1,6 @@
+=== CT-042 (Falhou) ===
+Timestamp: 12/12/2026 19:46:57 BRT
+before=18
+marcadas=10
+after=8
+Resultado obtido: [12/12/2026 19:46:57 BRT] Com 18 notificações não lidas, "Marcar todas como lidas" marcou apenas 10 (restaram 8 não lidas devido a .limit(10) em notificacoes.js, violando RN15).

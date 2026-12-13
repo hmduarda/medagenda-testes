@@ -1,0 +1,206 @@
+﻿
+=== [20:08:28] (0s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     0.33%     100.1MiB / 3.69GiB   2.65%     17.7MB / 23.1MB   9.91MB / 135kB   22
+4f3cca34e7d8   medagenda-mongo-1   61.83%    88.79MiB / 3.69GiB   2.35%     11.1MB / 12.5MB   455kB / 33MB     47
+=== [20:08:50] (20s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     23.02%    84.26MiB / 3.69GiB   2.23%     18.2MB / 23.7MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   69.92%    88.64MiB / 3.69GiB   2.35%     11.4MB / 12.8MB   455kB / 33.2MB   47
+=== [20:09:12] (40s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     13.00%    97.08MiB / 3.69GiB   2.57%     19.1MB / 24.6MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   4.47%     88.96MiB / 3.69GiB   2.35%     11.7MB / 13.4MB   455kB / 33.7MB   47
+=== [20:09:34] (60s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     13.38%    98.71MiB / 3.69GiB   2.61%     20MB / 25.6MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   5.41%     88.74MiB / 3.69GiB   2.35%     12.1MB / 14MB    455kB / 33.9MB   47
+=== [20:09:56] (80s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     12.73%    99.3MiB / 3.69GiB    2.63%     20.9MB / 26.6MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   4.69%     88.73MiB / 3.69GiB   2.35%     12.5MB / 14.6MB   455kB / 33.9MB   47
+=== [20:10:18] (100s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     24.35%    99.64MiB / 3.69GiB   2.64%     21.9MB / 27.6MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   16.07%    88.8MiB / 3.69GiB    2.35%     12.9MB / 15.2MB   455kB / 34.2MB   47
+=== [20:10:41] (120s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     31.16%    99.59MiB / 3.69GiB   2.64%     22.9MB / 28.7MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   6.91%     88.98MiB / 3.69GiB   2.36%     13.3MB / 15.9MB   455kB / 34.3MB   47
+=== [20:11:03] (140s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     21.09%    100.1MiB / 3.69GiB   2.65%     24.8MB / 30.7MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   6.81%     88.75MiB / 3.69GiB   2.35%     14.1MB / 17.1MB   455kB / 34.4MB   47
+=== [20:11:24] (160s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     25.87%    99.72MiB / 3.69GiB   2.64%     26.7MB / 32.6MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   7.94%     88.97MiB / 3.69GiB   2.35%     14.8MB / 18.3MB   455kB / 34.6MB   47
+=== [20:11:46] (180s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     25.42%    101.7MiB / 3.69GiB   2.69%     28.5MB / 34.5MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   6.41%     88.73MiB / 3.69GiB   2.35%     15.5MB / 19.5MB   455kB / 34.7MB   47
+=== [20:12:08] (200s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     26.10%    101.6MiB / 3.69GiB   2.69%     30.4MB / 36.5MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   7.99%     88.73MiB / 3.69GiB   2.35%     16.3MB / 20.7MB   455kB / 34.8MB   47
+=== [20:12:31] (220s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     39.64%    101.3MiB / 3.69GiB   2.68%     32.4MB / 38.6MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   6.66%     88.75MiB / 3.69GiB   2.35%     17.1MB / 22MB     455kB / 35.1MB   47
+=== [20:12:53] (240s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     39.43%    104.5MiB / 3.69GiB   2.77%     35.4MB / 41.9MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   37.80%    237.2MiB / 3.69GiB   6.28%     18.3MB / 24MB     455kB / 35.2MB   69
+=== [20:13:14] (260s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     41.93%    104.7MiB / 3.69GiB   2.77%     39.1MB / 45.8MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   12.40%    89.84MiB / 3.69GiB   2.38%     19.8MB / 26.4MB   455kB / 35.4MB   58
+=== [20:13:36] (280s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     38.12%    105MiB / 3.69GiB     2.78%     42.8MB / 49.5MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   14.24%    89.89MiB / 3.69GiB   2.38%     21.2MB / 28.9MB   455kB / 35.7MB   58
+=== [20:13:58] (300s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     37.87%    105.2MiB / 3.69GiB   2.79%     46.7MB / 53.5MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   14.30%    90.25MiB / 3.69GiB   2.39%     22.6MB / 31.2MB   455kB / 35.8MB   58
+=== [20:14:21] (320s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     39.95%    105MiB / 3.69GiB     2.78%     50.6MB / 57.6MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   33.28%    90.44MiB / 3.69GiB   2.39%     24.1MB / 33.7MB   455kB / 36.1MB   58
+=== [20:14:43] (340s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     101.15%   110.6MiB / 3.69GiB   2.93%     54.7MB / 62.1MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   76.19%    92.91MiB / 3.69GiB   2.46%     25.9MB / 36.4MB   455kB / 36.3MB   74
+=== [20:15:04] (360s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     64.51%    130.1MiB / 3.69GiB   3.44%     60.9MB / 69MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   19.00%    95.52MiB / 3.69GiB   2.53%     28.4MB / 40.5MB   455kB / 36.4MB   88
+=== [20:15:26] (380s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     66.81%    128.4MiB / 3.69GiB   3.40%     68.5MB / 76.9MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   21.83%    95.7MiB / 3.69GiB    2.53%     31.2MB / 45.2MB   455kB / 36.6MB   88
+=== [20:15:49] (400s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     95.15%    131.3MiB / 3.69GiB   3.47%     75.8MB / 84.5MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   36.54%    96.03MiB / 3.69GiB   2.54%     34.2MB / 50.1MB   455kB / 36.7MB   88
+=== [20:16:11] (420s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     106.57%   133.5MiB / 3.69GiB   3.53%     82.7MB / 92.2MB   9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   77.86%    249MiB / 3.69GiB     6.59%     37.1MB / 54.7MB   455kB / 36.8MB   117
+=== [20:16:33] (440s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     121.88%   134.5MiB / 3.69GiB   3.56%     89.4MB / 99MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   25.52%    100.1MiB / 3.69GiB   2.65%     39.7MB / 58.9MB   455kB / 37MB     112
+=== [20:16:55] (460s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     105.33%   121.3MiB / 3.69GiB   3.21%     93.6MB / 104MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   15.51%    104.6MiB / 3.69GiB   2.77%     41.5MB / 61.5MB   455kB / 37.2MB   128
+=== [20:17:17] (480s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     123.70%   138.9MiB / 3.69GiB   3.68%     98.1MB / 109MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   29.61%    115.1MiB / 3.69GiB   3.05%     43.6MB / 64.5MB   455kB / 37.3MB   137
+=== [20:17:39] (500s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     111.33%   136MiB / 3.69GiB     3.60%     106MB / 118MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   29.86%    115.1MiB / 3.69GiB   3.05%     46.8MB / 69.2MB   455kB / 37.6MB   137
+=== [20:18:01] (520s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     109.27%   140.2MiB / 3.69GiB   3.71%     113MB / 126MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   33.09%    115.4MiB / 3.69GiB   3.05%     49.9MB / 73.8MB   455kB / 37.8MB   137
+=== [20:18:23] (540s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     105.55%   144MiB / 3.69GiB     3.81%     121MB / 135MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   137.17%   115.3MiB / 3.69GiB   3.05%     53.6MB / 79.1MB   455kB / 38MB     137
+=== [20:18:46] (560s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     106.75%   139.5MiB / 3.69GiB   3.69%     128MB / 143MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   19.66%    115.3MiB / 3.69GiB   3.05%     56.5MB / 83.4MB   455kB / 38.2MB   137
+=== [20:19:08] (580s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     123.76%   134.2MiB / 3.69GiB   3.55%     133MB / 148MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   49.44%    115.6MiB / 3.69GiB   3.06%     58.7MB / 86.5MB   455kB / 38.4MB   137
+=== [20:19:30] (600s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     107.29%   137.1MiB / 3.69GiB   3.63%     140MB / 156MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   21.83%    115.4MiB / 3.69GiB   3.06%     61.7MB / 90.9MB   455kB / 38.5MB   137
+=== [20:19:52] (620s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB    0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     107.58%   146.7MiB / 3.69GiB   3.88%     148MB / 164MB     9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   32.25%    115.6MiB / 3.69GiB   3.06%     64.9MB / 95.8MB   455kB / 38.9MB   137
+=== [20:20:15] (640s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     112.02%   152.5MiB / 3.69GiB   4.04%     155MB / 172MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   103.55%   271.8MiB / 3.69GiB   7.19%     68MB / 100MB     455kB / 39MB     149
+=== [20:20:37] (660s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     12.75%    136.6MiB / 3.69GiB   3.61%     160MB / 178MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   3.69%     116MiB / 3.69GiB     3.07%     70.1MB / 103MB   455kB / 39.2MB   137
+=== [20:20:59] (680s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     10.12%    132.7MiB / 3.69GiB   3.51%     161MB / 179MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   5.43%     115.8MiB / 3.69GiB   3.06%     70.4MB / 104MB   455kB / 39.4MB   137
+=== [20:21:21] (700s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     29.81%    112.5MiB / 3.69GiB   2.98%     162MB / 180MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   92.13%    116.4MiB / 3.69GiB   3.08%     70.8MB / 104MB   455kB / 39.5MB   137
+=== [20:21:45] (720s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     14.77%    90.67MiB / 3.69GiB   2.40%     162MB / 181MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   71.02%    116.9MiB / 3.69GiB   3.09%     71.2MB / 105MB   455kB / 39.7MB   137
+=== [20:22:07] (740s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     18.44%    105MiB / 3.69GiB     2.78%     163MB / 182MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   3.86%     116.4MiB / 3.69GiB   3.08%     71.6MB / 106MB   455kB / 39.8MB   137
+=== [20:22:29] (760s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     31.21%    92.64MiB / 3.69GiB   2.45%     164MB / 183MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   5.09%     116.4MiB / 3.69GiB   3.08%     72MB / 106MB     455kB / 40MB     137
+=== [20:22:51] (780s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     13.55%    106.4MiB / 3.69GiB   2.82%     165MB / 184MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   4.11%     116.5MiB / 3.69GiB   3.08%     72.4MB / 107MB   455kB / 40.3MB   137
+=== [20:23:13] (800s) ===
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O        PIDS
+828d812fc074   medagenda-web-1     0.00%     7.445MiB / 3.69GiB   0.20%     1.1MB / 10.5MB   0B / 8.19kB      9
+e5e52d1c3762   medagenda-api-1     14.78%    107.9MiB / 3.69GiB   2.86%     166MB / 185MB    9.91MB / 139kB   22
+4f3cca34e7d8   medagenda-mongo-1   5.05%     116.4MiB / 3.69GiB   3.08%     72.8MB / 107MB   455kB / 40.4MB   137

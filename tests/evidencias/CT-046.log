@@ -1,0 +1,6 @@
+=== CT-046 (Falhou) ===
+Timestamp: 12/12/2026 19:47:00 BRT
+Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência.
+Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.
+Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.
+Resultado obtido: [12/12/2026 19:47:00 BRT] "dor no peito"=SAMU(true), "falta de ar"=SAMU(true), "desmaio"=SAMU(true), PORÉM "DOR NO PEITO"=SAMU(false) e "Convulsao"=SAMU(false) falharam porque assistente.js busca na mensagem bruta sem normalizar maiúsculas/acentos (viola RN18).

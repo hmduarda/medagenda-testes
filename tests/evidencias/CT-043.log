@@ -1,0 +1,5 @@
+=== CT-043 (Falhou) ===
+Timestamp: 12/12/2026 19:47:00 BRT
+ENVIADOS=1
+cancelCheck=true
+Resultado obtido: [12/12/2026 19:47:00 BRT] enviarLembretes() (ENVIADOS=1) marcou lembreteEnviado=true na consulta CANCELADA para daqui a 10h e enviou notificação de lembrete para consulta cancelada (viola RN15).

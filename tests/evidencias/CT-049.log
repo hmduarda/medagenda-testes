@@ -1,0 +1,7 @@
+=== CT-049 (Falhou) ===
+Timestamp: 12/12/2026 19:47:02 BRT
+brDateTime=19/10 11:00
+utcDateTime=19/10 14:00
+hasBrExact=false
+hasUtcExact=true
+Resultado obtido: [12/12/2026 19:47:02 BRT] PDF Financeiro bate com a tela (true); PORÉM PDF de Consultas exibe data/hora em UTC ("19/10 14:00") em vez do Horário de Brasília ("19/10 11:00") devido a horaUTC() em relatorios.js (viola RN19).

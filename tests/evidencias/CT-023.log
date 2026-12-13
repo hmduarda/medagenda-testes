@@ -1,0 +1,7 @@
+=== CT-023 (Falhou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+rPac90=201
+rPac130=201
+rSec90=201
+rMedBook=403
+Resultado obtido: [12/12/2026 19:46:46 BRT] Paciente 2h10=201, Secretária 30min=201, Médico=403; PORÉM paciente agendando com 1h30 (< 2h) foi ACEITO com HTTP 201 (agenda.js define ANTECEDENCIA_MINIMA_PACIENTE = 2*MINUTO em vez de 2 horas, violando RN08).

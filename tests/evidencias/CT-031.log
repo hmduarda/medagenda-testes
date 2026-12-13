@@ -1,0 +1,5 @@
+=== CT-031 (Passou) ===
+Timestamp: 12/12/2026 19:50:37 BRT
+url=http://localhost:8080/consultas/6b1dcf9f794acccc4edea87f
+data=2026-12-18
+Resultado obtido: [12/12/2026 19:50:37 BRT] Paciente Carlos agendou consulta em 2026-12-18 e cancelou via portal UI com atualização imediata do status para "Cancelada".

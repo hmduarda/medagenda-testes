@@ -1,0 +1,5 @@
+=== CT-027 (Falhou) ===
+Timestamp: 12/12/2026 19:46:50 BRT
+rR3Faltou=201
+rR3OutroMed=422
+Resultado obtido: [12/12/2026 19:46:50 BRT] Retorno com outro médico recusado (422); PORÉM retorno para Thiago cuja única consulta com Dra. Helena teve status FALTOU foi ACEITO gratuitamente com HTTP 201 (consultas.js não exige status='REALIZADA', viola RN10).

@@ -1,0 +1,6 @@
+=== CT-029 (Falhou) ===
+Timestamp: 12/12/2026 19:46:50 BRT
+rOk=200
+r23h=200
+rSecCan=200
+Resultado obtido: [12/12/2026 19:46:50 BRT] Cancelamento pelo paciente a 24h05 HTTP 200; recepção a <24h HTTP 200; PORÉM cancelamento pelo paciente a 23h55 (< 24h) foi ACEITO com HTTP 200 (agenda.js usa LIMITE_CANCELAMENTO_PACIENTE = 12*HORA em vez de 24h, viola RN12).

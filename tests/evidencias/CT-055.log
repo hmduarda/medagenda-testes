@@ -1,0 +1,5 @@
+=== CT-055 (Passou) ===
+Timestamp: 12/12/2026 19:50:59 BRT
+Chromium 160.0.8195.19: overflow=false
+Firefox 162.0: overflow=false
+Resultado obtido: [12/12/2026 19:50:59 BRT] Compatibilidade 1280x800 validada sem quebra nem overflow horizontal: Chromium 160.0.8195.19: overflow=false | Firefox 162.0: overflow=false.

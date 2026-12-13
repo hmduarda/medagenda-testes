@@ -1,0 +1,6 @@
+=== CT-015 (Falhou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+rFut=201
+rBadTel=400
+rDefConv=201 conv=Particular
+Resultado obtido: [12/12/2026 19:46:46 BRT] Tel inválido=400; convênio padrão=Particular (201); PORÉM dataNascimento futura (2035-01-01) foi aceita com HTTP 201 (viola RN05).

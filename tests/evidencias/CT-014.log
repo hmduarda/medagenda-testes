@@ -1,0 +1,8 @@
+=== CT-014 (Falhou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+rValid=201
+rBadDv=201 {"nome":"Paciente DV Errado","cpf":"123.456.789-00","dataNascimento":"1992-01-15T00:00:00.000Z","sexo":"OUTRO","telefone":"","email":"","convenio":"Particular","carteirinha":"","alergias":"","observacoes":"","_id":"6b1dced6794acccc4edea52c","createdAt":"2026-12-12T22:46:46.407Z","updatedAt":"2026-12-12T22:46:46.407Z","__v":0}
+rDupCpf=201 {"nome":"Paciente CPF Repetido","cpf":"123.456.700-88","dataNascimento":"1992-01-15T00:00:00.000Z","sexo":"OUTRO","telefone":"","email":"","convenio":"Particular","carteirinha":"","alergias":"","observacoes":"","_id":"6b1dced6794acccc4edea52e","createdAt":"2026-12-12T22:46:46.413Z","updatedAt":"2026-12-12T22:46:46.413Z","__v":0}
+rBadFmt=400
+rEmpty=400
+Resultado obtido: [12/12/2026 19:46:46 BRT] CPF válido=201, formato errado=400, vazio=400; PORÉM DV inválido ("123.456.789-00") foi aceito com HTTP 201 e CPF duplicado foi aceito com HTTP 201 (viola RN05).

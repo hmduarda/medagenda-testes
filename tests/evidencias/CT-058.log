@@ -1,0 +1,6 @@
+=== CT-058 (Falhou) ===
+Timestamp: 12/12/2026 19:47:02 BRT
+anyProntInList=false
+secSeesPront=true
+diag=Faringite viral
+Resultado obtido: [12/12/2026 19:47:02 BRT] Listagem /consultas omite prontuário (true); PORÉM detalhe GET /consultas/6b1dcee611b30965438feaa3 autenticado como Secretária retornou o campo prontuario completo (diagnóstico: "Faringite viral"), violando Matriz 1.3.1 e RNF02.2 (LGPD).

@@ -1,0 +1,6 @@
+=== CT-034 (Falhou) ===
+Timestamp: 12/12/2026 19:46:54 BRT
+cancelReal=200 newStatus=CANCELADA
+conf=422
+falta=422
+Resultado obtido: [12/12/2026 19:46:54 BRT] Confirmar REALIZADA=422, Falta REALIZADA=422; PORÉM cancelar consulta já REALIZADA retornou HTTP 200 e mudou o status para CANCELADA (viola RN11)!

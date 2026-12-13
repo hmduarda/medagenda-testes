@@ -1,0 +1,65 @@
+[
+  {
+    "id": "CT-019",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:50:06 BRT] Duplo clique rápido em \"Confirmar agendamento\" no Chromium 160.0.8195.19 criou 1 consulta(s) em 2026-12-16 (botão desabilitado durante envio: enviando=true).",
+    "log": "tests/evidencias/CT-019.log",
+    "png": "tests/evidencias/CT-019.png"
+  },
+  {
+    "id": "CT-031",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:50:37 BRT] Paciente Carlos agendou consulta em 2026-12-18 e cancelou via portal UI com atualização imediata do status para \"Cancelada\".",
+    "log": "tests/evidencias/CT-031.log",
+    "png": "tests/evidencias/CT-031.png"
+  },
+  {
+    "id": "CT-040",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:50:40 BRT] Dra. Helena iniciou atendimento, registrou prontuário com prescrição e atestado de 2 dias, finalizou (status Realizada) e botões de Comprovante/Receita/Atestado em PDF ficaram disponíveis na tela.",
+    "log": "tests/evidencias/CT-040.log",
+    "png": "tests/evidencias/CT-040.png"
+  },
+  {
+    "id": "CT-052",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:50:43 BRT] Admin visualizou relatórios de Consultas e Financeiro; PORÉM para Secretária a aba \"Financeiro\" aparece visível na interface (finTabVisible=true) e ao clicar exibe erro de permissão (\"Você não tem permissão para esta ação\"), violando a regra da seção 1.3.1 (\"interface deve mostrar apenas as opções que o perfil logado pode usar\").",
+    "log": "tests/evidencias/CT-052.log",
+    "png": "tests/evidencias/CT-052.png"
+  },
+  {
+    "id": "CT-053",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:50:49 BRT] Auditoria WCAG 2.1 AA (axe-core) nas 4 telas encontrou 0 tipos de violação acumulados: Login: 0 violações; Agendar consulta: 0 violações; Notificações: 0 violações; Assistente virtual: 0 violações.",
+    "log": "tests/evidencias/CT-053.log",
+    "png": "tests/evidencias/CT-053.png"
+  },
+  {
+    "id": "CT-054",
+    "situacao": "Falhou",
+    "resultadoObtido": "[12/12/2026 19:50:51 BRT] Login completo por Tab/Enter funcionou (campos #email -> #senha); PORÉM o botão do sino no cabeçalho (button.sino) possui apenas SVG sem aria-label nem texto descritivo (ariaLabel=null, text=\"\"), prejudicando leitores de tela (viola RNF04).",
+    "log": "tests/evidencias/CT-054.log",
+    "png": "tests/evidencias/CT-054.png"
+  },
+  {
+    "id": "CT-055",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:50:59 BRT] Compatibilidade 1280x800 validada sem quebra nem overflow horizontal: Chromium 160.0.8195.19: overflow=false | Firefox 162.0: overflow=false.",
+    "log": "tests/evidencias/CT-055.log",
+    "png": "tests/evidencias/CT-055.png"
+  },
+  {
+    "id": "CT-056",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:50:59 BRT] Compatibilidade mobile 390x844 com menu responsivo e layout íntegro: Chromium 160.0.8195.19: menuBtn=true, overflow=false | Firefox 162.0: menuBtn=true, overflow=false.",
+    "log": "tests/evidencias/CT-056.log",
+    "png": "tests/evidencias/CT-056.png"
+  },
+  {
+    "id": "CT-057",
+    "situacao": "Passou",
+    "resultadoObtido": "[12/12/2026 19:51:01 BRT] Mensagem de erro exibida em português claro logo acima dos campos no formulário de login: \"E-mail ou senha inválidos\".",
+    "log": "tests/evidencias/CT-057.log",
+    "png": "tests/evidencias/CT-057.png"
+  }
+]

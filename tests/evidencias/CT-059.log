@@ -1,0 +1,5 @@
+=== CT-059 (Passou) ===
+Timestamp: 12/12/2026 19:47:02 BRT
+status=201
+id=6b1dcee7794acccc4edea793
+Resultado obtido: [12/12/2026 19:47:02 BRT] [Item observado 3.5.3] Sistema retornou HTTP 201 permitindo CRM duplicado ("CRM/PB 10234") e blocos de agenda sobrepostos no mesmo dia (08:00-12:00 e 10:00-14:00) — confirmado e registrado como observação para o P.O.

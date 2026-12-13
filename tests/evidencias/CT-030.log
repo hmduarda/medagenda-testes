@@ -1,0 +1,7 @@
+=== CT-030 (Passou) ===
+Timestamp: 12/12/2026 19:46:52 BRT
+rConfMed=403
+rConfSec=200
+rFaltaFut=422
+rFaltaPast=200
+Resultado obtido: [12/12/2026 19:46:52 BRT] Confirmar Médico=403, Secretária=200; Falta futura recusada (422); Falta após horário aceita (200, status=FALTOU).

@@ -1,0 +1,17 @@
+=== CT-037 (Passou) ===
+Timestamp: 12/12/2026 19:46:54 BRT
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+Comprovante de agendamento
+Paciente: Carlos Eduardo Lima
+CPF: 123.457.817-42
+Data da consulta: 12/12/2026, 10:00
+Médico: Dra. Helena Costa (Clínica Geral)
+Tipo: Primeira consulta
+Situação: CONFIRMADA
+Convênio: Particular
+Valor: R$ 200,00
+Documento emitido eletronicamente em 12/12/2026, 19:46 · Código 6b1dcedc5203f58fbcf8f987
+
+-- 1 of
+Resultado obtido: [12/12/2026 19:46:54 BRT] Comprovante Secretária=403; Paciente=200 (2207 bytes); contém cabeçalho (true) e valor R$ 200,00 (true).

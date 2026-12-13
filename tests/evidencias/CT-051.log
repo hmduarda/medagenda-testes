@@ -1,0 +1,4 @@
+=== CT-051 (Falhou) ===
+Timestamp: 12/12/2026 19:47:02 BRT
+Sua consulta com Dra. Helena Costa foi agendada para 15/12/2026, 16:00.
+Resultado obtido: [12/12/2026 19:47:02 BRT] Notificação gerada ao agendar exibiu "Sua consulta com Dra. Helena Costa foi agendada para 15/12/2026, 16:00." (com vírgula/formato dateStyle:'short' em vez de "dd/mm/aaaa hh:mm" sem vírgula da RN19; além disso listagem web e PDF de consultas exibem UTC).

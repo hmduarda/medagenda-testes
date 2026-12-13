@@ -1,0 +1,10 @@
+=== CT-061 (Falhou) ===
+Timestamp: 12/12/2026 19:56:03 BRT
+{"msg":"estou com dor no peito","samu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+{"msg":"DOR NO PEITO","samu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+{"msg":"Falta de ar!","samu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+{"msg":"desmaiei ontem","samu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+{"msg":"convulsão","samu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+{"msg":"convulsao","samu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+{"msg":"SINTOMAS DE CONVULSÃO","samu":false,"resp":"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."}
+Resultado obtido: [12/12/2026 19:56:03 BRT] Variações testadas: "estou com dor no peito"=SAMU, "DOR NO PEITO"=FALHOU, "Falta de ar!"=FALHOU, "desmaiei ontem"=FALHOU, "convulsão"=SAMU, "convulsao"=SAMU, "SINTOMAS DE CONVULSÃO"=FALHOU. Mensagens em caixa alta ou conjugações ("desmaiei") não acionam orientação do SAMU 192.

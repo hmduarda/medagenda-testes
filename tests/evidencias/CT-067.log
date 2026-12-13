@@ -1,0 +1,7 @@
+=== CT-067 (Falhou) ===
+Timestamp: 12/12/2026 19:56:10 BRT
+realizadas=58
+finAtend=75
+receita=18800
+pdfHasReceita=true
+Resultado obtido: [12/12/2026 19:56:10 BRT] No período 2026-11-12 a 2026-12-12, houve 58 consultas REALIZADAS, mas Financeiro somou 75 consultas (R$ 18800.00), incluindo 17 consultas não realizadas.

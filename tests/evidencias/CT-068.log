@@ -1,0 +1,14 @@
+=== CT-068 (Passou) ===
+Timestamp: 12/12/2026 19:56:10 BRT
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+Comprovante de agendamento
+Paciente: Fernanda Rocha Alves
+CPF: 123.458.934-60
+Data da consulta: 20/10/2026, 08:00
+Médico: Dr. Ricardo Alves (Cardiologia)
+Tipo: Primeira consulta
+Situação: CANCELADA
+Convênio: Plano Saúde Vida
+Valor: R$ 
+Resultado obtido: [12/12/2026 19:56:10 BRT] Comprovante PDF de consulta CANCELADA emitido com HTTP 200 contendo cabeçalho, dados do paciente e Situação: CANCELADA (conforme RN14.1).

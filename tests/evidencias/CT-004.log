@@ -1,0 +1,6 @@
+=== CT-004 (Passou) ===
+Timestamp: 12/12/2026 19:46:44 BRT
+rSelf=422
+rAtiva=200
+rDesativa=200
+Resultado obtido: [12/12/2026 19:46:44 BRT] Auto-desativação HTTP 422 (O administrador não pode desativar a própria conta); ativar Pedro HTTP 200 (ativo=true); desativar HTTP 200 (ativo=false).

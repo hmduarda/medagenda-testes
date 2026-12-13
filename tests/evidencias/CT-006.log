@@ -1,0 +1,5 @@
+=== CT-006 (Passou) ===
+Timestamp: 12/12/2026 19:46:44 BRT
+rEmailDup=409 {"erro":"E-mail já cadastrado"}
+rPacDup=409 {"erro":"Esta ficha já tem uma conta de acesso"}
+Resultado obtido: [12/12/2026 19:46:44 BRT] E-mail repetido em caixa alta HTTP 409 (E-mail já cadastrado); 2ª conta na ficha de Ana HTTP 409 (Esta ficha já tem uma conta de acesso).

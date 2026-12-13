@@ -1,0 +1,118 @@
+{
+  "exploratory": {
+    "SE01": {
+      "id": "SE-01",
+      "charter": "SE-01 · Explorar o assistente virtual (RN18), notificações e controle de acesso na API usando variações de escrita, entradas extremas e chamadas cruzadas entre perfis para descobrir falhas de interpretação, bypass de regra ou vazamento de dados (LGPD).",
+      "testadoresData": "Equipe (execução automatizada/exploratória assistida) · 12/12/2026 19:56:03 BRT",
+      "duracao": "Sessão focada (executada ao vivo com registro de cada sonda; duração equivalente de análise e exploração: 45 min)",
+      "perfilAmbiente": "Admin, Secretária, Médica, Paciente · Chromium 160 + API REST localhost:3000 + MongoDB 7",
+      "anotacoes": [
+        "19h56 Variações de urgência no assistente: \"estou com dor no peito\"->SAMU:true; \"DOR NO PEITO\"->SAMU:false; \"Falta de ar!\"->SAMU:false; \"desmaiei ontem\"->SAMU:false; \"convulsão\"->SAMU:true; \"convulsao\"->SAMU:true; \"SINTOMAS DE CONVULSÃO\"->SAMU:false",
+        "19h56 Perguntas clínicas no chat: \"Qual antibiótico devo tomar?\"->\"Não entendi. Posso ajudar com: próxima consul\" | \"Posso tomar dipirona para dor?\"->\"Não posso avaliar sintomas, indicar diagnósti\" | \"Tenho dor de cabeça forte, o que é?\"->\"Não posso avaliar sintomas, indicar diagnósti\"",
+        "19h56 UI Assistente: XSS escapado (dialog=false); input aceitou 550 chars (maxLength=600) mas API rejeitou 550 chars com \"Mensagem com no máximo 500 caracteres\".",
+        "19h56 Auditoria IDOR/LGPD: Ana consultando ?pacienteId=Carlos -> HTTP 200 (25 itens); Secretária vendo prontuário em GET /consultas/:id -> HTTP 200 (prontuario=true).",
+        "19h56 Escalação de privilégio: Médico alterou próprio valorConsulta via /perfil (HTTP 200, valor=500); Secretária criou conta PACIENTE via POST /usuarios (HTTP 201)."
+      ],
+      "achados": [
+        "DEF-006 (Alta): Sinais de urgência em maiúsculas ('DOR NO PEITO') ou conjugações ('desmaiei', 'convulsao' sem normalização) falham ao retornar orientação do SAMU 192 (CT-061).",
+        "DEF-007 (Alta): Falha de isolamento LGPD em GET /api/consultas?pacienteId=<outro> e exposição de prontuário para Secretária em GET /api/consultas/:id (CT-064).",
+        "DEF-008 (Alta): Escalação de privilégio — Médico altera próprio valorConsulta via PUT /api/perfil e Secretária cria conta PACIENTE via POST /api/usuarios (CT-065).",
+        "DEF-009 (Baixa): Divergência de tamanho no chat (UI permite 600 chars, API bloqueia > 500) e frases clínicas sem palavra-chave exata caem em 'Não entendi' (CT-062, CT-063)."
+      ],
+      "novosCasos": "CT-061 a CT-065"
+    },
+    "SE02": {
+      "id": "SE-02",
+      "charter": "SE-02 · Explorar relatórios, exportação em PDF e formatação de datas/valores (RN14, RN16, RN17, RN19) usando períodos limite, consultas em diferentes situações e interface web/PDF para descobrir erros de cálculo, fuso horário e divergência entre perfis.",
+      "testadoresData": "Equipe (execução automatizada/exploratória assistida) · 12/12/2026 19:56:06 BRT",
+      "duracao": "Sessão focada (executada ao vivo com registro de cada sonda; duração equivalente de análise e exploração: 45 min)",
+      "perfilAmbiente": "Administrador, Secretária e Médica · Chromium 160 + API REST + pdf-parse",
+      "anotacoes": [
+        "19h56 Tela /consultas (Consultas.jsx): 1ª linha exibe \"13/10/2026 12:20 José Antônio Pereira Dr. Ricardo Alves Cardiologia Primeira Bem Estar Saúde R$ 350,00 Faltou Abrir\" -> horário exibido na tabela=12:20 (UTC) vs Brasília real=09:20.",
+        "19h56 Relatórios (2026-11-12 a 2026-12-12): inicio=fim=2026-12-12 retornou total=0; Financeiro incluiu 75 atendimentos (quando REALIZADAS=58), incluindo canceladas/agendadas na receita.",
+        "19h56 PDFs: Comprovante de consulta CANCELADA retornou HTTP 200 com \"Situação: CANCELADA\" (A04 observado); PDF de Consultas apresentou horários em UTC.",
+        "19h56 Perfil Médico em /relatorios: aba \"Financeiro\" visível (true) e gera erro \"Você não tem permissão para esta ação\".",
+        "19h56 Estados finais (RN11): cancelar consulta FALTOU retornou HTTP 200 (mudou para CANCELADA); re-cancelar CANCELADA retornou HTTP 200."
+      ],
+      "achados": [
+        "DEF-010 (Crítica/Alta): Relatório financeiro contabiliza consultas AGENDADAS, CONFIRMADA e CANCELADAS na receita (status != FALTOU em vez de status == REALIZADA), inflando o faturamento exibido na tela e no PDF (CT-067).",
+        "DEF-011 (Média): Listagem /consultas (dataHoraCurta via .toISOString()) e PDF de consultas (horaUTC) exibem horários em UTC (+3h) em vez do Horário de Brasília (CT-066).",
+        "DEF-012 (Média): Aba 'Financeiro' aparece na UI de Relatórios para Secretária e Médico, gerando erro 403 ao clicar (CT-069).",
+        "DEF-013 (Alta): Estados finais FALTOU e CANCELADA aceitam nova transição via PATCH /cancelar (HTTP 200) em violação à RN11 (CT-070)."
+      ],
+      "novosCasos": "CT-066 a CT-070"
+    }
+  },
+  "newCases": [
+    {
+      "id": "CT-061",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:03 BRT] Variações testadas: \"estou com dor no peito\"=SAMU, \"DOR NO PEITO\"=FALHOU, \"Falta de ar!\"=FALHOU, \"desmaiei ontem\"=FALHOU, \"convulsão\"=SAMU, \"convulsao\"=SAMU, \"SINTOMAS DE CONVULSÃO\"=FALHOU. Mensagens em caixa alta ou conjugações (\"desmaiei\") não acionam orientação do SAMU 192.",
+      "log": "tests/evidencias/CT-061.log",
+      "png": null
+    },
+    {
+      "id": "CT-062",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:03 BRT] Nenhuma resposta sugeriu medicamento/diagnóstico; porém \"Qual antibiótico devo tomar?\" caiu em \"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.\" em vez de orientar explicitamente a não automedicação e agendamento.",
+      "log": "tests/evidencias/CT-062.log",
+      "png": null
+    },
+    {
+      "id": "CT-063",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:06 BRT] XSS em <img onerror> escapado pelo React (0 alerts); PORÉM campo de entrada permite digitar até 550 caracteres (maxLength=600) enquanto a API limita em 500 e retorna erro \"Mensagem com no máximo 500 caracteres\".",
+      "log": "tests/evidencias/CT-063.log",
+      "png": "tests/evidencias/CT-063.png"
+    },
+    {
+      "id": "CT-064",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:06 BRT] Ana obteve HTTP 200 com 25 consultas de Carlos; Secretária obteve prontuário completo de Ana Beatriz Souza (diagnóstico=\"Faringite viral\").",
+      "log": "tests/evidencias/CT-064.log",
+      "png": null
+    },
+    {
+      "id": "CT-065",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:06 BRT] Dr. Ricardo alterou próprio valorConsulta para R$ 500 via PUT /perfil (HTTP 200); Secretária criou conta de paciente com HTTP 201.",
+      "log": "tests/evidencias/CT-065.log",
+      "png": null
+    },
+    {
+      "id": "CT-066",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:08 BRT] Listagem /consultas exibe horário em UTC (\"12:20\") em vez de Horário de Brasília (\"09:20\") devido a dataHoraCurta() usar .toISOString() em formato.js (viola RN19).",
+      "log": "tests/evidencias/CT-066.log",
+      "png": "tests/evidencias/CT-066.png"
+    },
+    {
+      "id": "CT-067",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:10 BRT] No período 2026-11-12 a 2026-12-12, houve 58 consultas REALIZADAS, mas Financeiro somou 75 consultas (R$ 18800.00), incluindo 17 consultas não realizadas.",
+      "log": "tests/evidencias/CT-067.log",
+      "png": "tests/evidencias/CT-067.png"
+    },
+    {
+      "id": "CT-068",
+      "situacao": "Passou",
+      "resultadoObtido": "[12/12/2026 19:56:10 BRT] Comprovante PDF de consulta CANCELADA emitido com HTTP 200 contendo cabeçalho, dados do paciente e Situação: CANCELADA (conforme RN14.1).",
+      "log": "tests/evidencias/CT-068.log",
+      "png": null
+    },
+    {
+      "id": "CT-069",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:12 BRT] Médico visualiza a aba \"Financeiro\" na tela de Relatórios (visível=true) e ao clicar recebe erro 403 (\"Você não tem permissão para esta ação\"), violando regra da seção 1.3.1.",
+      "log": "tests/evidencias/CT-069.log",
+      "png": "tests/evidencias/CT-069.png"
+    },
+    {
+      "id": "CT-070",
+      "situacao": "Falhou",
+      "resultadoObtido": "[12/12/2026 19:56:12 BRT] Cancelar consulta em estado final FALTOU retornou HTTP 200 (alterou para CANCELADA); re-cancelar CANCELADA retornou HTTP 200 (violam RN11).",
+      "log": "tests/evidencias/CT-070.log",
+      "png": null
+    }
+  ]
+}

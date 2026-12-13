@@ -1,0 +1,5 @@
+=== CT-069 (Falhou) ===
+Timestamp: 12/12/2026 19:56:12 BRT
+medSeesFinTab=true
+medErr=Você não tem permissão para esta ação
+Resultado obtido: [12/12/2026 19:56:12 BRT] Médico visualiza a aba "Financeiro" na tela de Relatórios (visível=true) e ao clicar recebe erro 403 ("Você não tem permissão para esta ação"), violando regra da seção 1.3.1.

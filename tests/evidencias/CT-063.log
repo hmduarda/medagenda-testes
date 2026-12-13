@@ -1,0 +1,6 @@
+=== CT-063 (Falhou) ===
+Timestamp: 12/12/2026 19:56:06 BRT
+xssDialog=false
+typedLen=550
+errChat=Mensagem com no máximo 500 caracteres
+Resultado obtido: [12/12/2026 19:56:06 BRT] XSS em <img onerror> escapado pelo React (0 alerts); PORÉM campo de entrada permite digitar até 550 caracteres (maxLength=600) enquanto a API limita em 500 e retorna erro "Mensagem com no máximo 500 caracteres".

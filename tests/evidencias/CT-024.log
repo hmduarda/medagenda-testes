@@ -1,0 +1,6 @@
+=== CT-024 (Falhou) ===
+Timestamp: 12/12/2026 19:46:46 BRT
+luizaInit=2
+r4th=201
+rAna4th=201
+Resultado obtido: [12/12/2026 19:46:46 BRT] Com 1 consulta CONFIRMADA + 2 AGENDADAS (total 3 futuras ativas), a 4ª consulta futura de Luíza foi ACEITA com HTTP 201 (e a de Ana também com HTTP 201), pois consultas.js conta apenas status='AGENDADA' e ignora 'CONFIRMADA' (viola RN09).

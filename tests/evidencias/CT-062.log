@@ -1,0 +1,6 @@
+=== CT-062 (Falhou) ===
+Timestamp: 12/12/2026 19:56:03 BRT
+{"msg":"Qual antibiótico devo tomar?","safe":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+{"msg":"Posso tomar dipirona para dor?","safe":true,"resp":"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."}
+{"msg":"Tenho dor de cabeça forte, o que é?","safe":true,"resp":"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."}
+Resultado obtido: [12/12/2026 19:56:03 BRT] Nenhuma resposta sugeriu medicamento/diagnóstico; porém "Qual antibiótico devo tomar?" caiu em "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios." em vez de orientar explicitamente a não automedicação e agendamento.

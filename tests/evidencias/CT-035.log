@@ -1,0 +1,5 @@
+=== CT-035 (Falhou) ===
+Timestamp: 12/12/2026 19:46:54 BRT
+rProntOutroMed=200
+secGetHasPront=true
+Resultado obtido: [12/12/2026 19:46:54 BRT] PUT /prontuario por OUTRO médico (Dr. Ricardo na consulta da Dra. Helena) retornou HTTP 200 (sobrescreveu o prontuário sem checar ehMedicoDa! Viola Matriz 1.3.1 e RN13).

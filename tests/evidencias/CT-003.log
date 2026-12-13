@@ -1,0 +1,5 @@
+=== CT-003 (Falhou) ===
+Timestamp: 12/12/2026 19:46:44 BRT
+status=200
+body={"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFkY2VkMzcxOGU5YTdjNTY2ZmVkYmMiLCJwZXJmaWwiOiJTRUNSRVRBUklBIiwibm9tZSI6IlBlZHJvIFNhbnRvcyIsInBhY2llbnRlIjpudWxsLCJpYXQiOjE3OTcxMTU2MDQsImV4cCI6MTc5NzE0NDQwNH0.K6iWEyyepPgCSaCDTQbMNj-q5qseHhWlzOmyXD6T_RY","usuario":{"_id":"6b1dced3718e9a7c566fedbc","nome":"Pedro Santos","email":"pedro.santos@medagenda.dev","perfil":"SECRETARIA","telefone":"(83) 98822-3002","ativo":false,"crm":"","especialidade":"","valorConsulta":0,"duracaoConsulta":30,"agenda":[],"createdAt":"2026-12-12T22:46:43.298Z","updatedAt":"2026-12-12T22:46:43.298Z"}}
+Resultado obtido: [12/12/2026 19:46:44 BRT] Login de pedro.santos@medagenda.dev (ativo=false) retornou HTTP 200 e emitiu token JWT válido, violando RN04.

@@ -1,0 +1,7 @@
+=== CT-050 (Passou) ===
+Timestamp: 12/12/2026 19:47:02 BRT
+empty=200
+365=200
+367=400
+inv=400
+Resultado obtido: [12/12/2026 19:47:02 BRT] Período vazio sem NaN (taxaFaltas=0, ticket=0); 365 dias=200; 367 dias=400; datas invertidas=400.
