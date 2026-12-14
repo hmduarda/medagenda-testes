@@ -433,7 +433,7 @@ def build():
         "1. Troca do k6 pelo Apache JMeter 5.6.3 (R11, Abordagem e Critérios): na Entrega 1 havíamos planejado usar o k6 para carga e estresse, mas substituímos pelo Apache JMeter 5.6.3 (planos carga.jmx e stress.jmx, relatórios HTML e monitoramento com docker stats) para seguir exatamente o passo a passo do Capítulo 3 da Entrega Final.\n"
         "2. Critérios de ruptura e capacidade no estresse: acrescentamos na Seção 2.1.5 a regra objetiva para definir a capacidade saudável da API e o ponto de ruptura (taxa de erros acima de 5% ou p95 acima de 5.000 ms), além da checagem de recuperação em 50 usuários.\n"
         "3. Correções do feedback da Fase 1: inserimos os três diagramas (arquitetura, casos de uso e modelo lógico) diretamente como figuras numeradas na Seção 1.1 no lugar dos links do Drive, e incluímos a Seção 2.5.1 completa com referências e URLs.\n"
-        "4. Cronograma e ferramentas usadas na execução: incluímos a tabela de prazos até 14/12/2026 (atualizando a data citada antes como 15/12) e ajustamos o plano para refletir a suíte que rodamos localmente (fetch nativo do Node, pdf-parse, mongosh, Playwright no Chromium e Firefox, @axe-core/playwright e JMeter). Os scripts, logs, prints e resultados foram publicados no GitHub do grupo, deixando a execução contínua no GitHub Actions fora do escopo desta entrega.")
+        "4. Cronograma e ferramentas usadas na execução: incluímos a tabela de prazos até 14/12/2026 (atualizando a data citada antes como 15/12) e ajustamos a abordagem para refletir a suíte consolidada e executada localmente (fetch nativo do Node em substituição às coleções do Bruno e ao Cucumber/BDD, além de pdf-parse, mongosh, Playwright no Chromium e Firefox, @axe-core/playwright e JMeter), mantendo a mesma cobertura de regras e permissões. Os scripts, logs, prints e resultados foram publicados no GitHub do grupo, deixando a execução contínua no GitHub Actions fora do escopo desta entrega.")
 
     h3(doc, "2.1.1 Identificação e Contexto")
     add_table(doc, ["Item", "Descrição"], [
@@ -475,6 +475,7 @@ def build():
     add_table(doc, ["ID", "Risco", "P", "Impacto", "Nível", "Estratégia de mitigação e teste"], riscos_rows, widths=[0.45, 2.05, 0.3, 0.9, 0.75, 2.15], font_size=7.9)
 
     h3(doc, "2.1.4 Abordagem de Teste (Níveis, Técnicas e Ferramentas)")
+    para(doc, "Os testes foram executados em nível de sistema completo (interface, API e banco em Docker Compose), combinando testes funcionais, não funcionais, exploratórios e regressão local. Para o projeto dos casos, aplicamos Partição de Equivalência, Análise de Valor Limite, Tabela de Decisão, Transição de Estados, Suposição de Erro e Sessões Exploratórias baseadas em Charter:")
     add_table(doc, ["Componente / Frente", "Ferramenta utilizada", "Estratégia executada"], [
         ["API REST e Permissões", "Node.js (fetch nativo) + mongosh", "Verificação de todos os códigos RNF01, matriz PM01–PM16 e integridade no MongoDB (CT-001 a CT-059)."],
         ["Interface Web (E2E e Confiab.)", "Playwright (Chromium 160 e Firefox 162)", "Fluxos completos de paciente, médico, secretária e admin; duplo clique (RNF06); compatibilidade 1280px e 390px."],
@@ -512,7 +513,15 @@ def build():
     ], widths=[2.5, 1.6, 2.5], font_size=8.3)
 
     h3(doc, "2.1.8 Gestão de Defeitos e Defeitos Encontrados na Execução")
-    para(doc, "Como não podemos mexer no código do sistema (api/ e web/), todos os problemas confirmados continuam abertos e pesam no parecer de liberação. As 38 falhas observadas nos testes se agrupam em 20 defeitos distintos:")
+    para(doc, "Como o código da aplicação (api/ e web/) não pode ser alterado, o ciclo de vida dos defeitos segue o fluxo: Identificado -> Registrado -> Triado (reproduzido por outro integrante) -> Fechado como rejeitado (apenas em caso de falso positivo) ou Aberto até o fim. Cada registro contém ID e título, requisito violado, severidade/prioridade, ambiente, pré-condições, passos de reprodução, resultados esperado e obtido, frequência e evidências em tests/evidencias/.")
+    add_table(doc, ["Critério", "Classificação", "Definição e impacto no parecer"], [
+        ["Severidade", "Crítica", "Bloqueia o uso do sistema ou função vital, ou expõe dados de saúde (LGPD), sem alternativa."],
+        ["Severidade", "Alta", "Falha grave em regra de negócio ou controle de acesso com impacto direto em segurança, privacidade ou faturamento."],
+        ["Severidade", "Média / Baixa", "Função secundária falha com sistema operável (Média) ou problema cosmético de interface sem efeito no uso (Baixa)."],
+        ["Prioridade", "Alta", "Impede a liberação do sistema para pacientes reais; exige correção imediata."],
+        ["Prioridade", "Média / Baixa", "Liberação com ressalvas para correção na próxima versão (Média) ou agendamento sem prejuízo à operação (Baixa)."],
+    ], widths=[0.95, 1.15, 4.5], font_size=7.9)
+    para(doc, "Seguindo essa classificação, todos os problemas confirmados permanecem abertos e pesam no parecer de liberação. As 38 falhas observadas nos testes se agrupam em 20 defeitos distintos:")
     defeitos = [
         ["DEF-001", "Conta desativada consegue fazer login e gera JWT válido", "RN04.1", "Crítica / Alta", "CT-003"],
         ["DEF-002", "Vazamento LGPD: paciente lista consultas de outro paciente (?pacienteId=)", "PM05, RNF02.2", "Crítica / Alta", "CT-017, CT-064"],
@@ -766,7 +775,7 @@ def build():
 
     para(doc, "Entre o que funcionou bem, a autenticação com hash bcrypt no banco e token JWT de 8 horas passou sem expor senhas no JSON (CT-001 e CT-010). A emissão em PDF de comprovante, receita e atestado trouxe todos os campos exigidos (CT-037 a CT-039), o botão de confirmar agendamento evitou duplicação por clique duplo no navegador (CT-019) e as telas abriram sem overflow horizontal no Chromium e no Firefox em 1280 px e 390 px (CT-055 e CT-056). Na parte de carga, a API segurou 50 usuários durante 5 minutos sem erro (CT-060).")
     para(doc, "Como principais dificuldades na execução, tivemos que calcular datas relativas de forma dinâmica nos scripts para respeitar os dias exatos de atendimento de cada médico (por exemplo, o Dr. Ricardo só atende às terças e quintas, e os testes rodaram no sábado). Também foi trabalhoso preparar consultas controladas no banco para testar as bordas exatas de 2 horas para agendar e 24 horas para cancelar, além de coletar o consumo de CPU e memória no Docker durante os 15 minutos de estresse na máquina com 7,73 GB de RAM.")
-    para(doc, "Para trabalhos futuros, o prioritário é corrigir os 14 defeitos críticos e altos que travam a liberação (DEF-001 a DEF-014): barrar login de conta desativada, impedir listagem por ?pacienteId= de outro paciente, remover prontuário da resposta da secretária no detalhe da consulta, filtrar apenas consultas REALIZADAS no financeiro, corrigir as validações da RN07 à RN12 e normalizar caixa e acentos no assistente virtual (RN18). Em seguida, vale ajustar os horários que aparecem em UTC nas listagens e PDFs (RN19), incluir aria-label no botão do sino (RNF04), aplicar as otimizações de desempenho descritas na Seção 3.6 e rodar a regressão inteira antes de uma nova avaliação.")
+    para(doc, "Para trabalhos futuros, o prioritário é corrigir os 15 defeitos críticos e altos que travam a liberação (DEF-001 a DEF-014 e DEF-017): barrar login de conta desativada, impedir listagem por ?pacienteId= de outro paciente, remover prontuário da resposta da secretária no detalhe da consulta, filtrar apenas consultas REALIZADAS no financeiro, corrigir as validações de perfil, ficha e agendamento (RN05 a RN12) e normalizar caixa e acentos no assistente virtual (RN18). Em seguida, vale ajustar os 5 defeitos médios (DEF-015, DEF-016 e DEF-018 a DEF-020), incluindo os horários em UTC nas listagens e PDFs (RN19) e o aria-label no botão do sino (RNF04), aplicar as otimizações de desempenho da Seção 3.6 e rodar a regressão inteira antes de uma nova avaliação.")
 
     h2(doc, "2.6 Lista de Conferência do Capítulo 2")
     add_table(doc, ["#", "Item obrigatório", "Seção", "Status"], [

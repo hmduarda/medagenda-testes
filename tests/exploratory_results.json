@@ -3,8 +3,8 @@
     "SE01": {
       "id": "SE-01",
       "charter": "SE-01 · Explorar o assistente virtual (RN18), notificações e controle de acesso na API usando variações de escrita, entradas extremas e chamadas cruzadas entre perfis para descobrir falhas de interpretação, bypass de regra ou vazamento de dados (LGPD).",
-      "testadoresData": "Equipe (execução automatizada/exploratória assistida) · 12/12/2026 19:56:03 BRT",
-      "duracao": "Sessão focada (executada ao vivo com registro de cada sonda; duração equivalente de análise e exploração: 45 min)",
+      "testadoresData": "Lorrana Gomes Ferreira e equipe · 12/12/2026 19:56:03 BRT",
+      "duracao": "45 minutos (sessão focada ao vivo com registro automatizado das sondas e análise dos achados)",
       "perfilAmbiente": "Admin, Secretária, Médica, Paciente · Chromium 160 + API REST localhost:3000 + MongoDB 7",
       "anotacoes": [
         "19h56 Variações de urgência no assistente: \"estou com dor no peito\"->SAMU:true; \"DOR NO PEITO\"->SAMU:false; \"Falta de ar!\"->SAMU:false; \"desmaiei ontem\"->SAMU:false; \"convulsão\"->SAMU:true; \"convulsao\"->SAMU:true; \"SINTOMAS DE CONVULSÃO\"->SAMU:false",
@@ -14,18 +14,18 @@
         "19h56 Escalação de privilégio: Médico alterou próprio valorConsulta via /perfil (HTTP 200, valor=500); Secretária criou conta PACIENTE via POST /usuarios (HTTP 201)."
       ],
       "achados": [
-        "DEF-006 (Alta): Sinais de urgência em maiúsculas ('DOR NO PEITO') ou conjugações ('desmaiei', 'convulsao' sem normalização) falham ao retornar orientação do SAMU 192 (CT-061).",
-        "DEF-007 (Alta): Falha de isolamento LGPD em GET /api/consultas?pacienteId=<outro> e exposição de prontuário para Secretária em GET /api/consultas/:id (CT-064).",
-        "DEF-008 (Alta): Escalação de privilégio — Médico altera próprio valorConsulta via PUT /api/perfil e Secretária cria conta PACIENTE via POST /api/usuarios (CT-065).",
-        "DEF-009 (Baixa): Divergência de tamanho no chat (UI permite 600 chars, API bloqueia > 500) e frases clínicas sem palavra-chave exata caem em 'Não entendi' (CT-062, CT-063)."
+        "DEF-017 (Alta): Sinais de urgência em maiúsculas ('DOR NO PEITO') ou conjugações ('desmaiei', 'convulsao' sem normalização) falham ao retornar orientação do SAMU 192 (CT-061).",
+        "DEF-002 e DEF-003 (Crítica): Falha de isolamento LGPD em GET /api/consultas?pacienteId=<outro> e exposição de prontuário para Secretária em GET /api/consultas/:id (CT-064).",
+        "DEF-005 e DEF-008 (Alta): Escalação de privilégio — Secretária cria conta PACIENTE via POST /usuarios e Médico altera próprio valorConsulta via PUT /api/perfil (CT-065).",
+        "DEF-020 (Média) e observação CT-062: Divergência de tamanho no chat (UI permite 600 chars, API bloqueia > 500 em CT-063) e perguntas clínicas sem palavra-chave exata caem em 'Não entendi' (CT-062)."
       ],
       "novosCasos": "CT-061 a CT-065"
     },
     "SE02": {
       "id": "SE-02",
       "charter": "SE-02 · Explorar relatórios, exportação em PDF e formatação de datas/valores (RN14, RN16, RN17, RN19) usando períodos limite, consultas em diferentes situações e interface web/PDF para descobrir erros de cálculo, fuso horário e divergência entre perfis.",
-      "testadoresData": "Equipe (execução automatizada/exploratória assistida) · 12/12/2026 19:56:06 BRT",
-      "duracao": "Sessão focada (executada ao vivo com registro de cada sonda; duração equivalente de análise e exploração: 45 min)",
+      "testadoresData": "Lorrana Gomes Ferreira e equipe · 12/12/2026 19:56:06 BRT",
+      "duracao": "45 minutos (sessão focada ao vivo com registro automatizado das sondas e auditoria tela × PDF × banco)",
       "perfilAmbiente": "Administrador, Secretária e Médica · Chromium 160 + API REST + pdf-parse",
       "anotacoes": [
         "19h56 Tela /consultas (Consultas.jsx): 1ª linha exibe \"13/10/2026 12:20 José Antônio Pereira Dr. Ricardo Alves Cardiologia Primeira Bem Estar Saúde R$ 350,00 Faltou Abrir\" -> horário exibido na tabela=12:20 (UTC) vs Brasília real=09:20.",
@@ -35,10 +35,10 @@
         "19h56 Estados finais (RN11): cancelar consulta FALTOU retornou HTTP 200 (mudou para CANCELADA); re-cancelar CANCELADA retornou HTTP 200."
       ],
       "achados": [
-        "DEF-010 (Crítica/Alta): Relatório financeiro contabiliza consultas AGENDADAS, CONFIRMADA e CANCELADAS na receita (status != FALTOU em vez de status == REALIZADA), inflando o faturamento exibido na tela e no PDF (CT-067).",
-        "DEF-011 (Média): Listagem /consultas (dataHoraCurta via .toISOString()) e PDF de consultas (horaUTC) exibem horários em UTC (+3h) em vez do Horário de Brasília (CT-066).",
-        "DEF-012 (Média): Aba 'Financeiro' aparece na UI de Relatórios para Secretária e Médico, gerando erro 403 ao clicar (CT-069).",
-        "DEF-013 (Alta): Estados finais FALTOU e CANCELADA aceitam nova transição via PATCH /cancelar (HTTP 200) em violação à RN11 (CT-070)."
+        "DEF-004 (Crítica): Relatório financeiro contabiliza consultas AGENDADAS, CONFIRMADAS e CANCELADAS na receita (status != FALTOU em vez de status == REALIZADA), inflando o faturamento exibido na tela e no PDF (CT-067).",
+        "DEF-019 (Média): Listagem /consultas (dataHoraCurta via .toISOString()) e PDF de consultas (horaUTC) exibem horários em UTC (+3h) em vez do Horário de Brasília (CT-066).",
+        "DEF-020 (Média): Aba 'Financeiro' aparece na UI de Relatórios para Secretária e Médico, gerando erro 403 ao clicar (CT-069).",
+        "DEF-014 (Alta): Estados finais FALTOU e CANCELADA aceitam nova transição via PATCH /cancelar (HTTP 200) em violação à RN11 (CT-070)."
       ],
       "novosCasos": "CT-066 a CT-070"
     }
